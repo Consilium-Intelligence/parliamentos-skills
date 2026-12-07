@@ -1,6 +1,6 @@
 ---
 name: belegen
-version: 1.9.0
+version: 1.9.1
 description: Belegt Aussagen zu Bundestag, Landtagen, Nationalrat und EU-Parlament mit amtlichen Zeilen aus ParliamentOS (Beleg-Kennung, Beleg-Seite, Original) und prüft die fertige Antwort mit pruefe_belege. Use when a user asks what a parliament, faction, MP or MEP said, voted, tabled or lobbied, asks for quotes or sources on German, Austrian or EU politics, or wants a text with verifiable citations.
 ---
 
@@ -10,7 +10,7 @@ Der Connector liefert die Zeile, dieser Skill die Disziplin, der Validator den B
 MCP-Prompt `belegte_antwort` mit jeder Verbindung zu ParliamentOS.
 
 <!-- KERN-ANFANG -->
-Regeln für belegte Antworten mit ParliamentOS (Beleg-Vertrag v23)
+Regeln für belegte Antworten mit ParliamentOS (Beleg-Vertrag v24)
 
 1. Das Gate: Jede Aussage über eine Rede, eine Abstimmung, eine Drucksache, einen Lobbykontakt oder ein Treffen trägt eine Beleg-Kennung aus einer Antwort von ParliamentOS. Fehlt der Connector, steht am Anfang der Antwort: „ParliamentOS ist nicht verbunden. Verbinden: https://consiliumos.io/mcp“. Dann trägt jede Aussage aus dem Gedächtnis den Vermerk „(ungeprüft)“.
 
@@ -37,14 +37,14 @@ Nach ]] folgt ein Leerzeichen oder ein Satzzeichen, nie direkt eine öffnende Kl
 - Jeder Aufruf von pruefe_belege stellt einen Prüfschein aus. Kostenlose Konten haben 20 Prüfscheine im Kalendermonat, die Antwort nennt den Stand.
 - Ist pruefe_belege nicht verfügbar oder das Kontingent aufgebraucht, lautet die letzte Zeile: „n Belegstellen aus ParliamentOS. Prüfung: ungeprüft.“
 
-6. Grenzen: Der Bestand steht unter https://consiliumos.io/quellen. Reden des EU-Parlaments liegen ab 09/2021 vor, Abstimmungen ab 07/2019, Landtagsreden je nach Land bis 2022 oder 2023. Findet kein Werkzeug einen Treffer, schreibt die Antwort „kein Bestand in ParliamentOS“ und lässt die Aussage ohne Kennung weg. Ein Stand-Datum nennt die Antwort nur, wo get_beleg es geliefert hat.
+6. Grenzen: Der Bestand steht unter https://consiliumos.io/quellen. Reden des EU-Parlaments liegen ab 09/2021 vor, Abstimmungen ab 07/2019, Reden der deutschen Landtage je nach Land bis 2022 oder 2023, Reden der sechs österreichischen Landtage (Salzburg, Wien, Burgenland, Niederösterreich, Oberösterreich, Steiermark) bis 2026. Findet kein Werkzeug einen Treffer, schreibt die Antwort „kein Bestand in ParliamentOS“ und lässt die Aussage ohne Kennung weg. Ein Stand-Datum nennt die Antwort nur, wo get_beleg es geliefert hat.
 
 7. Datenschutz: ParliamentOS protokolliert Werkzeugaufrufe mit ihren Parametern (Datenschutzerklärung, Abschnitt 5b). Suchbegriffe enthalten nur, was die Frage braucht, und keine personenbezogenen Daten Dritter darüber hinaus.
 
 8. Befund melden: Ist das Werkzeug melde_befund verfügbar, meldet die KI damit, was an Daten oder Werkzeugen auffällt: Die Zeile aus get_beleg weicht vom Original ab, ein Treffer kommt ohne Kennung, im Bestand fehlt, was das Original innerhalb der Bestandsgrenze führt, oder eine Werkzeugbeschreibung verspricht etwas anderes als das Ergebnis. Die Meldung besteht aus festen Feldern: Art, Kennung oder Werkzeug, bei einer Abweichung das Merkmal mit dem Wert der Zeile und dem Wert des Originals, sonst eine Auswahl aus der Liste der Art. Die Frage des Nutzers und Angaben über Personen außerhalb der amtlichen Zeile gehören nie hinein. Je Befund eine Meldung; sie zählt nicht im Monatskontingent.
 <!-- KERN-ENDE -->
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.9.0 setzen.
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.9.1 setzen.
 
 ## Beispielantwort (verkürzt)
 
