@@ -7,9 +7,9 @@ Die Version des Plugins folgt der Version des Skills `belegen`.
 
 ### Geändert
 - Skill `belegen` 1.9.0 → 1.9.1: Regel 6 nennt die Bestandsgrenze je Land. Reden der deutschen Landtage reichen je nach
-  Land bis 2022 oder 2023, Reden des Nationalrats und der sechs österreichischen Landtage (Salzburg, Wien, Burgenland,
-  Niederösterreich, Oberösterreich, Steiermark) bis 2026. Beleg-Vertrag v24: Kennungen umgezogener österreichischer
-  Reden lösen über eine Alias-Tabelle weiter auf.
+  Land bis 2022 oder 2023, Reden der sechs österreichischen Landtage (Salzburg, Wien, Burgenland, Niederösterreich,
+  Oberösterreich, Steiermark) bis 2026. Beleg-Vertrag v24: Wird eine Sitzung des Nationalrats neu eingelesen, löst die
+  alte Kennung einer Rede über eine Alias-Tabelle weiter auf.
 
 ## [1.9.0] – 2026-11-23
 
