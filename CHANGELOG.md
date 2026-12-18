@@ -3,6 +3,13 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.9.3] – 2026-12-18
+
+### Geändert
+- Skill `belegen` 1.9.2 → 1.9.3: Beleg-Vertrag v28. Trägt ein Vorgang des Bundestags mehrere Beschlüsse, nennt der Satzteil
+  den Gegenstand (Gesetz oder Vorlage, Entschließung, Änderungsantrag mit Drucksache) und den Tag; `pruefe_belege`
+  vergleicht das Ergebnis mit genau diesem Beschluss.
+
 ## [1.9.2] – 2026-12-18
 
 ### Geändert
