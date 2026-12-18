@@ -3,6 +3,16 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.10.0] – 2026-12-18
+
+### Geändert
+- Alle Skills unterscheiden jetzt zwei Fälle: ParliamentOS hat zu einem Punkt keinen Bestand, oder das Werkzeug ist im
+  eigenen Tarif nicht enthalten. Beides steht getrennt in der Antwort.
+- Skill `eu-verfahren-belegen` 1.1.0 → 1.3.0: Ersatzwege für Tarife mit wenigen Werkzeugen. Mit `get_eu_vorgang` und
+  `lebenslauf: true` kommen die 17 Pflichtpunkte als fertige, prüfbare Sätze mit Kennung und Linkliste; offene Punkte
+  nennen den Suchaufruf. Neu geregelt: Überblick am Anfang, Kennzeichnung sinngemäßer Angaben, abschnittsweise Prüfung.
+- Skill `rede-belegen` auf 1.2.0, Skill `belegen` 1.9.3 → 1.10.0.
+
 ## [1.9.3] – 2026-12-18
 
 ### Geändert

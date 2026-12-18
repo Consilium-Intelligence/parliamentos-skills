@@ -19,4 +19,7 @@ Installieren (in Claude Code):
 Einrichten: Nach der Installation mit `/mcp` bei ParliamentOS anmelden. Ein kostenloses Konto mit 100 Aufrufen und 20 Prüfscheinen im Monat
 gibt es unter https://consiliumos.io/mcp.
 
-Version 1.9.3 · Lizenz MIT · Datenschutz: https://consiliumos.io/privacy
+Die Skills arbeiten mit den Werkzeugen, die das Konto enthält. Punkte, deren Werkzeug fehlt, kennzeichnen sie als „in
+diesem Zugang nicht verfügbar“; „kein Bestand in ParliamentOS“ steht nur nach einer Suche ohne Treffer.
+
+Version 1.10.0 · Lizenz MIT · Datenschutz: https://consiliumos.io/privacy
