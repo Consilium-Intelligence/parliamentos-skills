@@ -1,6 +1,6 @@
 ---
 name: belegen
-version: 1.9.3
+version: 1.10.0
 description: Belegt Aussagen zu Bundestag, Landtagen, Nationalrat und EU-Parlament mit amtlichen Zeilen aus ParliamentOS (Beleg-Kennung, Beleg-Seite, Original) und prüft die fertige Antwort mit pruefe_belege. Use when a user asks what a parliament, faction, MP or MEP said, voted, tabled or lobbied, asks for quotes or sources on German, Austrian or EU politics, or wants a text with verifiable citations.
 ---
 
@@ -44,7 +44,18 @@ Nach ]] folgt ein Leerzeichen oder ein Satzzeichen, nie direkt eine öffnende Kl
 8. Befund melden: Ist das Werkzeug melde_befund verfügbar, meldet die KI damit, was an Daten oder Werkzeugen auffällt: Die Zeile aus get_beleg weicht vom Original ab, ein Treffer kommt ohne Kennung, im Bestand fehlt, was das Original innerhalb der Bestandsgrenze führt, oder eine Werkzeugbeschreibung verspricht etwas anderes als das Ergebnis. Die Meldung besteht aus festen Feldern: Art, Kennung oder Werkzeug, bei einer Abweichung das Merkmal mit dem Wert der Zeile und dem Wert des Originals, sonst eine Auswahl aus der Liste der Art. Die Frage des Nutzers und Angaben über Personen außerhalb der amtlichen Zeile gehören nie hinein. Je Befund eine Meldung; sie zählt nicht im Monatskontingent.
 <!-- KERN-ENDE -->
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.9.3 setzen.
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.10.0 setzen.
+
+## Werkzeuge dieses Zugangs
+
+Welche Werkzeuge ein Zugang hat, zeigt die Werkzeugliste der Verbindung, auch die erst nachladbaren; sie steht vor der ersten Suche fest. Jeder abgefragte Punkt endet in genau einem Zustand:
+
+- **belegt:** Aussage mit Kennung.
+- **kein Bestand in ParliamentOS:** Das passende Werkzeug lief und fand nichts. Nur dafür gilt der Satz aus Regel 6.
+- **in diesem Zugang nicht verfügbar:** Das Werkzeug fehlt in der Liste, oder die Antwort nennt es oder die Belegart als nicht im Konto oder Tarif enthalten. Es wurde nicht gesucht; ob es Bestand gibt, bleibt offen. Deckt ein anderes Werkzeug von ParliamentOS den Punkt, nimmt die Antwort dieses; `search` etwa findet auch Reden des EU-Parlaments. `search` durchsucht nur Reden und Drucksachen: Ein leeres Ergebnis sagt nichts über andere Belegarten. Eigenes Wissen und Websuche ersetzen kein Werkzeug.
+- **Abruf fehlgeschlagen:** Zeitlimit, Serverfehler oder aufgebrauchtes Kontingent, mit Grund.
+
+Sind Punkte wegen des Zugangs offen, nennt sie am Ende ein sachlicher Satz, ohne Hinweis auf Tarife, Preise oder Käufe.
 
 ## Beispielantwort (verkürzt)
 

@@ -1,6 +1,6 @@
 ---
 name: rede-belegen
-version: 1.1.0
+version: 1.2.0
 description: Schreibt Reden, Bilanzen und Dossiers zu Abgeordneten, Ministerinnen und Ministern mit Belegen aus ParliamentOS. Fragt alle Belegarten ab, schneidet die Rede am gemessenen Sprechtempo zu und prüft Belegliste und Rede mit pruefe_belege. Use when a user wants a speech, a record, a dossier or a compilation of what a German, Austrian or EU politician said, voted or tabled on a topic.
 ---
 
@@ -20,7 +20,9 @@ Offene Punkte als Auswahl zum Anklicken fragen, mit Empfehlung an erster Stelle:
 
 ## 2. Alle Belegarten abfragen
 
-Jede Zeile bekommt ein Ergebnis: Treffer mit Kennung oder „kein Bestand in ParliamentOS“.
+Vor der ersten Abfrage die Werkzeugliste der Verbindung durchgehen. Jede Zeile bekommt genau ein Ergebnis: Treffer mit
+Kennung; „kein Bestand in ParliamentOS“, wenn das Werkzeug lief und nichts fand; „in diesem Zugang nicht verfügbar“, wenn
+das Werkzeug fehlt (dann wurde nicht gesucht); „Abruf fehlgeschlagen“ mit Grund.
 
 | Belegart | Werkzeug | Worauf achten |
 |---|---|---|
@@ -29,9 +31,9 @@ Jede Zeile bekommt ein Ergebnis: Treffer mit Kennung oder „kein Bestand in Par
 | Debatte | `search_speeches` mit `query` und `wahlperiode` | Kritik und Gegenrede aus der Schlussberatung |
 | Namentliche Abstimmungen | `search_bundestag_abstimmungen` mit `thema`, `get_mdb_vote` mit `topic` | Ohne namentliche Abstimmung ist das persönliche Votum nicht belegbar; das so sagen |
 | Profil | `get_mdb_profile` für Zielperson und Redner | Sprechtempo und Redelänge-Kalibrierung des Redners |
-| Interessenverbindungen | `get_lobby_network` mit `mdb_name` | Leer heißt: keine veröffentlichungspflichtige Angabe erfasst |
+| Interessenverbindungen | `get_lobby_network` mit `mdb_name` | Leer heißt: keine veröffentlichungspflichtige Angabe erfasst. Fehlt das Werkzeug, bleibt die Frage nach Verbindungen offen |
 | Meldungen | `get_news` mit `topic` und `days` | Termine, Kurzmeldungen, Drucksacheneingänge |
-| EU-Bezug | `search_eu_speeches`, `get_mep_vote`, `get_eu_vorgang` | Wenn das Thema EU-Recht berührt |
+| EU-Bezug | `search_eu_speeches`, `get_mep_vote`, `get_eu_vorgang` | Wenn das Thema EU-Recht berührt. Ohne diese Werkzeuge findet `search` einzelne Reden des EU-Parlaments |
 
 Fairness gehört zur Belegpflicht: Die Begründung der Zielperson aus demselben Volltext mitnehmen. Aussagen anderer
 Redner tragen deren Namen.
@@ -69,7 +71,8 @@ Die Rede ist der Text, den Menschen hören und weitergeben; sie bekommt einen ei
 
 1. Belegliste mit der Fußzeile ihres Prüfscheins
 2. Links je Kennung: Beleg-Seite und Original
-3. Grenzen: abgefragte Belegarten ohne Treffer, Annahmen, gestrichene Aussagen
+3. Grenzen: abgefragte Belegarten ohne Treffer, getrennt davon Belegarten, die in diesem Zugang nicht verfügbar sind,
+   Annahmen, gestrichene Aussagen
 4. Rede als Sprechfassung mit Wortzahl und Dauer, darunter die Fußzeile des Prüfscheins der Rede
 5. Prüffassung der Rede mit Kennungen, aufklappbar oder als Anhang
 
