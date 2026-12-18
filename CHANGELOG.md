@@ -3,6 +3,18 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.9.2] – 2026-12-18
+
+### Geändert
+- Skill `eu-verfahren-belegen` 1.0.0 → 1.1.0: Checkliste mit 17 Pflichtpunkten für Dossiers, von der Konsultation über
+  Ausschuss, Abstimmung, Trilog und Geltungsbeginn bis zur deutschen Umsetzung. Je Punkt nennt sie Aufruf und verlangten
+  Inhalt; leere Punkte tragen den Suchweg. Dazu feste Auswahlregeln für Treffen, Reden und Änderungsanträge sowie eine
+  Schlusskontrolle vor `pruefe_belege`.
+- Skill `belegen` 1.9.1 → 1.9.2: Beleg-Vertrag v27 mit zweiunddreißig Belegarten, neu `ep-am` (Änderungsanträge in den
+  Ausschüssen des Europäischen Parlaments) und `eu-komit` (Komitologie-Register); Reden aus zwölf deutschen Landtagen
+  laufend aus den amtlichen Protokollen.
+- Manifest nennt Dokumentation und Support-Adresse.
+
 ## [1.9.1] – 2026-12-07
 
 ### Geändert
