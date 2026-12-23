@@ -12,7 +12,7 @@ Einschätzung und dem weiteren Vorgehen. Wer meldet, wird auf Wunsch im CHANGELO
 
 ## Geltungsbereich
 
-Dieses Repo: der Skill `belegen`, die Manifeste (`plugin.json`, `marketplace.json`), die Connector-Konfiguration
+Dieses Repo: die drei Skills `belegen`, `rede-belegen` und `eu-verfahren-belegen`, die Manifeste (`plugin.json`, `marketplace.json`), die Connector-Konfiguration
 (`.mcp.json`) und die Wächter unter `scripts/waechter/` und `.github/`.
 
 Schwachstellen im Dienst selbst (consiliumos.io, der Connector-Server, Prüfscheine) nehmen wir über dieselben Wege
@@ -32,6 +32,7 @@ Sicherheitskorrekturen erscheinen für die jeweils neueste Version des Plugins (
 ---
 
 **English:** Please report vulnerabilities privately via GitHub (Security → Report a vulnerability) or to
-albrecht@consiliumos.io. We acknowledge within 3 business days and follow up within 10. Scope: this repository and
-the ParliamentOS service behind it. Test only with your own account. Citation IDs and certificate links are all we
+albrecht@consiliumos.io. We acknowledge within 3 business days and follow up within 10. Scope: this repository with
+its three skills `belegen`, `rede-belegen` and `eu-verfahren-belegen`, its manifests, connector configuration and guard
+scripts, and the ParliamentOS service behind it. Test only with your own account. Citation IDs and certificate links are all we
 need; please leave out answer texts containing personal data.

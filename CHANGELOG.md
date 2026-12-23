@@ -3,6 +3,23 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [Unveröffentlicht]
+
+### Hinzugefügt
+- README: Abschnitt „Sicherheit“ (deutsch und englisch) zu fremden Texten, zum Prüfweg, zu schreibenden Werkzeugen,
+  zum Zugang und zum entfernten Dienst, je mit Risiko und Verhaltensregel.
+- Plugin-README: Beispielfrage je Skill, Hilfe bei Problemen, „Sicherheit und Daten“ und ein englischer Teil.
+- Fünfter Wächter `scripts/waechter/readme.mjs`: gleicht Versionsangaben, Dateitabelle und Skillnamen mit dem Plugin ab,
+  mit `--tag` auch den Git-Tag.
+- CONTRIBUTING: Regel für Versionen und Tags.
+
+### Berichtigt
+- Das README sagte: „Der Antworttext bleibt beim Nutzer.“ Das war falsch. `pruefe_belege` schickt den ganzen Text zur
+  Prüfung an unseren Server. Gespeichert werden Hash, Kennungen und Urteile, bei Abweichungen auch der abweichende Wert
+  (bis 80 Zeichen, Zitate ausgenommen).
+- Der Datenschutzabschnitt nennt jetzt auch den Ort der Verarbeitung und die Empfänger einzelner Angaben.
+- SECURITY: Der Geltungsbereich nennt alle drei Skills.
+
 ## [1.11.1] – 2026-12-23
 
 ### Geändert

@@ -82,13 +82,63 @@ Was eine Kennung ist und welche Belegarten geprüft werden: https://consiliumos.
 
 Bestand und Zeiträume je Parlament: https://consiliumos.io/quellen
 
+## Sicherheit
+
+Mit diesem Plugin liest Claude fremde Texte aus einem entfernten Dienst und schickt eigene Texte dorthin. Lies diese
+fünf Punkte, bevor du es mit vertraulichen Unterlagen oder in einer Sitzung mit weiteren Werkzeugen nutzt.
+
+- **Die Quellen sind Worte Dritter.** Reden, Drucksachen, Registereinträge und je nach Tarif Pressemeldungen kommen im
+  Wortlaut oder in Auszügen zu Claude. Der Server prüft sie nicht auf versteckte Anweisungen. Steht in einem solchen
+  Text eine Anweisung, könnte Claude ihr folgen und zum Beispiel ein anderes Werkzeug deiner Sitzung aufrufen
+  (Prompt Injection). Lass die Einzelfreigaben für Werkzeuge an, besonders wenn Claude auf Dateien, Shell oder Mail
+  zugreifen kann, und lies jeden Aufruf, bevor du ihn erlaubst.
+- **`pruefe_belege` schickt den ganzen Antworttext an unseren Server.** Das sind bis zu 100.000 Zeichen, samt allem, was
+  Claude aus deinen Unterlagen übernommen hat. Gespeichert werden Hash, Kennungen und Urteile, bei einer Abweichung
+  auch der abweichende Wert aus deinem Text (bis 80 Zeichen, Zitate ausgenommen). Diese Angaben stehen im Prüfschein:
+  Wer den Link hat, kann ihn ohne Konto lesen, und der Schein bleibt bestehen. Nimm Vertrauliches vor der Prüfung aus
+  dem Text und gib den Link nur weiter, wenn andere das Ergebnis sehen dürfen.
+- **Einige Werkzeuge schreiben.** `pruefe_belege` legt bei jeder Prüfung einen Schein an. `melde_befund` schickt uns
+  Abweichungen und Lücken, in festen Feldern und mit höchstens zwei Werten zu je 120 Zeichen. Der Skill weist Claude an,
+  solche Befunde von sich aus zu melden und deine Frage dabei wegzulassen; ob Claude sich daran hält, siehst du nur im
+  Aufruf. `create_alert` gibt es nur mit API-Schlüssel: Es speichert eine Mailadresse, verschickt Mails und ruft auf
+  Wunsch eine Webhook-Adresse auf. Willst du jede Meldung selbst entscheiden, erlaube `melde_befund` nur einzeln oder
+  sperre es in deinem Client.
+- **Die Anmeldung öffnet dein Konto für diesen Client.** Er erhält deine Nutzerkennung und deine Mailadresse, ruft
+  Werkzeuge in deinem Namen auf und verbraucht dein Kontingent. Melde dich nur in Clients an, denen du vertraust, und
+  trenne die Verbindung dort, wenn du sie nicht mehr brauchst (in Claude Code über `/mcp`). Ein API-Schlüssel gehört in
+  den Header `Authorization`, nie in die Adresse: Adressen landen leicht in Protokollen und Verläufen.
+- **Der Dienst ändert sich unabhängig vom Plugin.** Werkzeuge, ihre Beschreibungen und Antworten kommen vom Server und
+  können sich ändern, auch wenn deine Plugin-Version gleich bleibt. Lokal enthält das Plugin nur Text und die
+  Verbindungsadresse, keine Hooks und keine Skripte. `rede-belegen` lässt Claude Wörter zählen, etwa mit `wc -w`; dafür
+  kann Claude nach der Shell fragen. Lies neue oder geänderte Werkzeuge, bevor du sie dauerhaft erlaubst.
+
+Was ein Prüfschein bestätigt und was beim Leser bleibt, steht unter
+[Was der Prüfschein abdeckt](#was-der-prüfschein-abdeckt). Eine Schwachstelle gefunden? Bitte vertraulich melden:
+[SECURITY.md](SECURITY.md).
+
 ## Datenschutz
 
-- Der Skill ist Text und verarbeitet selbst keine Daten.
-- ParliamentOS protokolliert jeden Werkzeugaufruf mit seinen Parametern, also auch Suchbegriffe
-  (Datenschutzerklärung, Abschnitt 5b: https://consiliumos.io/privacy). Der Skill hält Suchbegriffe darum knapp.
-- Ein Prüfschein speichert den Hash der Antwort, die Kennungen und die Urteile. Der Antworttext bleibt beim Nutzer.
-- Konten, Protokoll und Prüfscheine liegen in der Datenbank in Frankfurt am Main (Supabase, eu-central-1).
+- Die drei Skills sind Text und verarbeiten selbst keine Daten.
+- ParliamentOS protokolliert jeden ausgeführten Werkzeugaufruf mit deinem Konto und seinen Parametern, also auch
+  Suchbegriffe. Leere Treffer, gesperrte Prüfscheine und abgelehnte Aufrufe halten wir zusätzlich fest, dort ohne
+  Suchbegriffe. Der Skill `belegen` hält Suchbegriffe darum knapp.
+- Zur Prüfung geht der Antworttext an unseren Server. Gespeichert werden sein Hash, die Kennungen und die Urteile, bei
+  Abweichungen auch der abweichende Wert (bis 80 Zeichen, Zitate ausgenommen). Für das Kontingent vermerken wir das
+  Konto; auf dem Schein steht es nie.
+- Konten, Protokoll und Prüfscheine liegen in der Datenbank in Frankfurt am Main (Supabase, eu-central-1). Verarbeitet
+  wird ein Aufruf im Rechenzentrum von Supabase, das ihm am nächsten liegt. Kommt er über Server eines KI-Anbieters in
+  den USA, wird er dort verarbeitet.
+- Einzelne Werkzeuge geben Angaben weiter:
+
+| Empfänger | Was | Wann |
+|---|---|---|
+| Scaleway, Paris | Suchtext | Suche nach Bedeutung, etwa in Reden |
+| EU-Kommission | Suchbegriff | `search_eu_konsultationen` |
+| Anthropic | Angaben aus dem Aufruf, etwa Thema oder Institution | nur `generate_at_anfrage` und `generate_at_stellungnahme` (Tarif Professional) |
+| Mailversand | Mailadresse und Thema des Alerts | nur `create_alert` (API-Schlüssel) |
+
+Dein KI-Anbieter verarbeitet Fragen und Werkzeugantworten nach seinen eigenen Bedingungen. Speicherfristen und deine
+Rechte: Datenschutzerklärung, Abschnitt 5b, https://consiliumos.io/privacy.
 
 ## Mitmachen und Sicherheit
 
@@ -139,12 +189,55 @@ above was issued for exactly the example answer shown in the German section. Two
 - **Left to the reader:** completeness of the answer and its assessment of a speech or decision. Statements
   without a citation ID count as unverified.
 
+### Security
+
+With this plugin, Claude reads third-party text from a remote service and sends your text to it. Read these five
+points before you use it with confidential material or in a session with other tools.
+
+- **The sources are written by third parties.** Speeches, printed papers, register entries and, depending on the plan,
+  press releases reach Claude verbatim or as excerpts. The server does not check them for hidden instructions. If such
+  a text contains an instruction, Claude might follow it and, for example, call another tool in your session (prompt
+  injection). Keep per-call approval on, especially when Claude can access files, a shell or mail, and read each call
+  before you allow it.
+- **`pruefe_belege` sends the full answer text to our server.** That is up to 100,000 characters, including anything
+  Claude took from your documents. We store the hash, the citation IDs and the verdicts and, where a value deviates,
+  that value from your text (up to 80 characters, quotes excluded). These details appear on the certificate: anyone
+  with the link can read it without an account, and it remains available. Remove confidential content before
+  verification, and share the link only if others may see the result.
+- **Some tools write.** `pruefe_belege` creates a certificate on every run. `melde_befund` sends us deviations and
+  gaps, in fixed fields and with at most two values of 120 characters each. The skill tells Claude to report such
+  findings on its own and to leave your question out; only the call itself shows whether Claude complied.
+  `create_alert` requires an API key: it stores an email address, sends mail and, if you ask for it, calls a webhook
+  address. To decide on every report yourself, allow `melde_befund` one call at a time or block it in your client.
+- **Signing in opens your account to that client.** It receives your user ID and email address, calls tools in your
+  name and uses up your quota. Sign in only with clients you trust, and disconnect there when you no longer need the
+  connection (in Claude Code via `/mcp`). An API key belongs in the `Authorization` header, never in the URL: URLs
+  easily end up in logs and histories.
+- **The service changes independently of the plugin.** Tools, their descriptions and their answers come from the server
+  and can change while your plugin version stays the same. Locally, the plugin contains only text and the connection
+  address, with no hooks and no scripts. `rede-belegen` has Claude count words, for example with `wc -w`, so Claude may
+  ask to use the shell. Read new or changed tools before you allow them permanently.
+
 ### Privacy
 
-ParliamentOS logs every tool call with its parameters, including search terms (privacy policy, section 5b:
-https://consiliumos.io/privacy). A certificate stores the answer's hash, the citation IDs and the verdicts; the
-answer text stays with the user. Accounts, logs and certificates are stored in Frankfurt am Main, Germany
-(Supabase, eu-central-1).
+The three skills are text and process no data themselves. ParliamentOS logs every executed tool call with your account
+and its parameters, including search terms. We also record empty results, rejected certificates and declined calls,
+there without search terms.
+
+For verification, the answer text goes to our server. We store its hash, the citation IDs and the verdicts and, for
+deviations, the deviating value (up to 80 characters, quotes excluded). We note the account for the quota; it never
+appears on the certificate.
+
+Accounts, logs and certificates are stored in Frankfurt am Main, Germany (Supabase, eu-central-1). A call is processed
+in the Supabase data centre closest to it. If it comes through an AI provider's servers in the US, it is processed there.
+
+Some tools pass data on: Scaleway in Paris receives the search text for searches by meaning; the European Commission
+receives the search term from `search_eu_konsultationen`; Anthropic receives details of the call, such as topic or
+institution, only from `generate_at_anfrage` and `generate_at_stellungnahme` (Professional plan); our mail delivery
+receives the address and topic from `create_alert` (API key).
+
+Your AI provider processes questions and tool answers under its own terms. Retention periods and your rights: privacy
+policy, section 5b, https://consiliumos.io/privacy.
 
 ### Contributing and security
 
