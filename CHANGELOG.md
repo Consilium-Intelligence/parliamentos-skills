@@ -3,17 +3,40 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [Unveröffentlicht]
+
+### Hinzugefügt
+- Wächter für Werkzeugnamen: Jeder Name in den Skills und in beiden README muss in der Liste des MCP-Servers stehen
+  (`scripts/waechter/werkzeugnamen.json`). Tippfehler und umbenannte Werkzeuge fallen vor dem Merge auf.
+
+## [1.11.2] – 2026-12-23
+
+### Hinzugefügt
+- README: Abschnitt „Sicherheit“ (deutsch und englisch) zu fremden Texten, zum Prüfweg, zu schreibenden Werkzeugen,
+  zum Zugang und zum entfernten Dienst, je mit Risiko und Verhaltensregel.
+- Plugin-README: Beispielfrage je Skill, Hilfe bei Problemen, „Sicherheit und Daten“ und ein englischer Teil.
+- Fünfter Wächter `scripts/waechter/readme.mjs`: gleicht Versionsangaben, Dateitabelle, Skillnamen und
+  Sicherheitszusagen mit dem Plugin ab, mit `--tag` auch den Git-Tag.
+- CONTRIBUTING: Regel für Versionen und Tags.
+
+### Geändert
+- Skill `belegen` 1.11.1 → 1.11.2: Regel 6 nennt für Reden aus Hamburg die Quelle, die Parlamentsdatenbank der
+  Bürgerschaft. Der Abschnitt zum Prüfschein sagt jetzt, dass der ganze Antworttext zur Prüfung an den Server geht und was
+  davon gespeichert wird.
+
+### Berichtigt
+- Das README sagte: „Der Antworttext bleibt beim Nutzer.“ Das war falsch. `pruefe_belege` schickt den ganzen Text zur
+  Prüfung an unseren Server. Gespeichert werden Hash, Kennungen und Urteile, bei Abweichungen auch der abweichende Wert
+  (bis 80 Zeichen, Zitate ausgenommen).
+- Der Datenschutzabschnitt nennt jetzt auch den Ort der Verarbeitung und die Empfänger einzelner Angaben.
+- SECURITY: Der Geltungsbereich nennt alle drei Skills.
+
 ## [1.11.1] – 2026-12-23
 
 ### Geändert
 - Alle drei Skills beschreiben in ihrer Kopfzeile genauer, wann Claude sie von selbst lädt: Fragen auf Deutsch und
   Englisch zu Reden, namentlichen Abstimmungen, Drucksachen, Landtagen, Nationalrat, EU, Lobby und Wahlkreisen, mit
-  Beispielfragen. Die Belegregeln bleiben gleich. `belegen` 1.11.1, `eu-verfahren-belegen` 1.4.1, `rede-belegen` 1.2.1.
-- Regel 6 von `belegen` nennt für Hamburg die Parlamentsdatenbank der Bürgerschaft als Quelle der Reden.
-
-### Hinzugefügt
-- Wächter für Werkzeugnamen: Jeder Name in den Skills und in beiden README muss in der Liste des MCP-Servers stehen
-  (`scripts/waechter/werkzeugnamen.json`). Tippfehler und umbenannte Werkzeuge fallen vor dem Merge auf.
+  Beispielfragen. Die Regeln bleiben gleich. `belegen` 1.11.1, `eu-verfahren-belegen` 1.4.1, `rede-belegen` 1.2.1.
 
 ## [1.11.0] – 2026-12-23
 

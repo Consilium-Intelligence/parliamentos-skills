@@ -1,6 +1,5 @@
 # Wächter: läuft bei jedem Push und jedem Pull Request. Rot heißt: kein Merge (Branch-Schutz auf main).
-# Vier Jobs, die der Branch-Schutz einzeln verlangt. Die Werkzeugnamen laufen als Schritt im Job „Spuren“ mit und sind
-# so ohne Änderung am Branch-Schutz Pflicht.
+# Fünf Prüfungen, jede als eigener Job, damit der Branch-Schutz sie einzeln verlangen kann.
 name: Wächter
 
 on:
@@ -76,6 +75,7 @@ jobs:
         run: node --test scripts/waechter/waechter.test.mjs
       - name: Interne Spuren
         run: node scripts/waechter/spuren.mjs
+      # Schritt in diesem Job, weil der Branch-Schutz ihn schon verlangt.
       - name: Werkzeugnamen in Skills und README
         if: ${{ !cancelled() }} # auch nach einem Fund oben, damit ein Lauf alles meldet
         run: node scripts/waechter/werkzeugnamen.mjs
@@ -91,3 +91,15 @@ jobs:
           node-version: 22
       - name: Adressen von consiliumos.io und Connector
         run: node scripts/waechter/links.mjs
+
+  readme:
+    name: README
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Versionen, Dateitabelle und Skillnamen
+        run: node scripts/waechter/readme.mjs
