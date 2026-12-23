@@ -5,7 +5,8 @@ Danke für jede Rückmeldung. So ist das Repo aufgebaut:
 | Bereich | Quelle | Wie ändern |
 |---|---|---|
 | `plugins/parliamentos/` (Skill, Manifeste, Connector), `.claude-plugin/marketplace.json`, `LICENSE` | Spiegel aus dem Hauptrepo von ConsiliumOS | Issue öffnen; wir übernehmen die Änderung dort und spiegeln sie hierher |
-| `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.github/`, `scripts/waechter/` | dieses Repo | Pull Request |
+| `scripts/waechter/werkzeugnamen.json` (Namensliste des MCP-Servers) | Spiegel, beim Spiegeln erzeugt | Issue öffnen |
+| `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.github/`, übrige Dateien in `scripts/waechter/` | dieses Repo | Pull Request |
 
 Ein Pull Request auf gespiegelte Dateien wird beim nächsten Spiegeln überschrieben. Darum führt der Weg dort über
 ein Issue.
@@ -22,8 +23,8 @@ Prüfschein-Links reichen uns zum Nachstellen.
 
 ## Pull Requests
 
-- Die Wächter (Plugin und Marktplatz, Geheimnisse, Spuren, Links) laufen bei jedem Pull Request und müssen grün sein.
-- Lokal vorab: `node --test scripts/waechter/waechter.test.mjs && node scripts/waechter/geheimnisse.mjs && node scripts/waechter/spuren.mjs && node scripts/waechter/links.mjs`
+- Die Wächter (Plugin und Marktplatz, Geheimnisse, Spuren, Werkzeugnamen, Links) laufen bei jedem Pull Request und müssen grün sein.
+- Lokal vorab: `node --test scripts/waechter/waechter.test.mjs && node scripts/waechter/geheimnisse.mjs && node scripts/waechter/spuren.mjs && node scripts/waechter/werkzeugnamen.mjs && node scripts/waechter/links.mjs`
 - Sprache: Deutsch oder Englisch. Texte beschreiben, was das Plugin tut.
 
 ## Verhalten

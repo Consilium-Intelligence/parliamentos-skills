@@ -8,7 +8,12 @@ Die Version des Plugins folgt der Version des Skills `belegen`.
 ### Geändert
 - Alle drei Skills beschreiben in ihrer Kopfzeile genauer, wann Claude sie von selbst lädt: Fragen auf Deutsch und
   Englisch zu Reden, namentlichen Abstimmungen, Drucksachen, Landtagen, Nationalrat, EU, Lobby und Wahlkreisen, mit
-  Beispielfragen. Die Regeln bleiben gleich. `belegen` 1.11.1, `eu-verfahren-belegen` 1.4.1, `rede-belegen` 1.2.1.
+  Beispielfragen. Die Belegregeln bleiben gleich. `belegen` 1.11.1, `eu-verfahren-belegen` 1.4.1, `rede-belegen` 1.2.1.
+- Regel 6 von `belegen` nennt für Hamburg die Parlamentsdatenbank der Bürgerschaft als Quelle der Reden.
+
+### Hinzugefügt
+- Wächter für Werkzeugnamen: Jeder Name in den Skills und in beiden README muss in der Liste des MCP-Servers stehen
+  (`scripts/waechter/werkzeugnamen.json`). Tippfehler und umbenannte Werkzeuge fallen vor dem Merge auf.
 
 ## [1.11.0] – 2026-12-23
 

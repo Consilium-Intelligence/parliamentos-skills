@@ -1,5 +1,6 @@
 # Wächter: läuft bei jedem Push und jedem Pull Request. Rot heißt: kein Merge (Branch-Schutz auf main).
-# Vier Prüfungen, jede als eigener Job, damit der Branch-Schutz sie einzeln verlangen kann.
+# Vier Jobs, die der Branch-Schutz einzeln verlangt. Die Werkzeugnamen laufen als Schritt im Job „Spuren“ mit und sind
+# so ohne Änderung am Branch-Schutz Pflicht.
 name: Wächter
 
 on:
@@ -75,6 +76,9 @@ jobs:
         run: node --test scripts/waechter/waechter.test.mjs
       - name: Interne Spuren
         run: node scripts/waechter/spuren.mjs
+      - name: Werkzeugnamen in Skills und README
+        if: ${{ !cancelled() }} # auch nach einem Fund oben, damit ein Lauf alles meldet
+        run: node scripts/waechter/werkzeugnamen.mjs
 
   links:
     name: Links
