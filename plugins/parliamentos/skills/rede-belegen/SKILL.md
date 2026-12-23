@@ -1,6 +1,6 @@
 ---
 name: rede-belegen
-version: 1.2.1
+version: 1.2.2
 description: Schreibt Reden, Bilanzen und Dossiers zu Abgeordneten, Ministerinnen und Ministern mit Belegen aus ParliamentOS. Fragt alle Belegarten ab, schneidet die Rede am gemessenen Sprechtempo zu und prüft Belegliste und Rede mit pruefe_belege. Use when a user wants, in German or English, a speech, a record, a dossier or a compilation of what a German, Austrian or EU politician said, voted or tabled on a topic. Typical requests are „Schreib eine Rede für … zu …“, „Zieh Bilanz, was Ministerin … zu … getan hat“, „Stell ein Dossier über … zusammen“, „Write a five-minute speech on …“.
 ---
 
@@ -78,3 +78,5 @@ Die Rede ist der Text, den Menschen hören und weitergeben; sie bekommt einen ei
 
 Das Wort „geprüft“ steht nur an Texten mit freigegebenem Prüfschein. Fehlt der Prüfschein der Rede, steht die Rede
 unter der Überschrift „Entwurf, ungeprüft“.
+
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-rede-belegen@1.2.2 setzen; der Wert aus dem Skill `belegen` entfällt dann.

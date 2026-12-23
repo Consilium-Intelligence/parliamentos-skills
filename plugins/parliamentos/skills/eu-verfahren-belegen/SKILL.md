@@ -1,6 +1,6 @@
 ---
 name: eu-verfahren-belegen
-version: 1.4.1
+version: 1.4.2
 description: Belegt den Lebenslauf eines EU-Gesetzgebungsverfahrens mit amtlichen Zeilen aus ParliamentOS, Station für Station vom Kommissionsdokument über EWSA und AdR, Ausschuss, Abstimmung und angenommenen Text bis zur Zuleitung an den Bundestag, und prüft die fertige Antwort mit pruefe_belege. Use when a user asks, in German or English, how an EU regulation or directive came about, where an EU procedure stands, who voted how on it in the European Parliament, whom the rapporteur met, when the Bundestag received an EU proposal, or wants a verifiable timeline or dossier of an EU procedure. Typical questions are „Wie ist die Verordnung … entstanden?“, „Wo steht die Richtlinie …?“, „Wer hat Einfluss auf das EU-Gesetz … genommen?“, „Erstelle ein Dossier zum Verfahren 2022/0396(COD)“.
 ---
 
@@ -107,7 +107,9 @@ Jeder Punkt endet in genau einem von fünf Zuständen:
 
 - **belegt:** Aussage mit Kennung. Einzige Ausnahme ist Punkt 1: Für Konsultationen gibt es keine Kennung, dort steht „belegt
   (ohne Kennung, ungeprüft)“.
-- **leer:** „kein Bestand in ParliamentOS“ mit Suchweg, etwa „(search_eu_ausschuss_stellungnahmen, Verfahrensnummer)“.
+- **leer:** „kein Bestand in ParliamentOS“ mit Suchweg, etwa „(search_eu_ausschuss_stellungnahmen mit Verfahrensnummer
+  und Stichwort)“. Das Wort „Verfahrensnummer“ genügt: Die Nummer selbst ist eine harte Angabe und sperrt in einem Absatz
+  ohne Kennung.
   Nur nach einer Suche mit dem Werkzeug des Punktes, die ohne Treffer endete.
 - **nicht verfügbar:** „in diesem Zugang nicht verfügbar“ mit dem Namen des fehlenden Werkzeugs. Es wurde nicht gesucht;
   ob ParliamentOS dazu Bestand führt, bleibt offen.
@@ -239,10 +241,11 @@ Vor `pruefe_belege` abhaken; was offen ist, wird nachgeholt:
 > [[beleg:eu-verfahren:2022-0396]]. Das Verfahren 2022/0396(COD) wurde am 22.01.2025 im Amtsblatt veröffentlicht
 > [[beleg:eu-verfahren:2022-0396]].
 >
-> Stellungnahme des AdR: kein Bestand in ParliamentOS (search_eu_ausschuss_stellungnahmen, 2022/0396(COD)).
+> Stellungnahme des AdR: kein Bestand in ParliamentOS (search_eu_ausschuss_stellungnahmen mit
+> Verfahrensnummer und Stichwort Verpackungen).
 >
 > Belege:
 > [[beleg:eu-kom:COM_2022_0677]] Beleg: https://consiliumos.io/beleg/eu-kom/COM_2022_0677, Original: Link aus get_beleg
 > [[beleg:eu-verfahren:2022-0396]] Beleg: https://consiliumos.io/beleg/eu-verfahren/2022-0396, Original: Link aus get_beleg
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-eu-verfahren-belegen@1.4.1 setzen; der Wert aus dem Skill `belegen` entfällt dann.
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-eu-verfahren-belegen@1.4.2 setzen; der Wert aus dem Skill `belegen` entfällt dann.

@@ -75,6 +75,10 @@ jobs:
         run: node --test scripts/waechter/waechter.test.mjs
       - name: Interne Spuren
         run: node scripts/waechter/spuren.mjs
+      # Schritt in diesem Job, weil der Branch-Schutz ihn schon verlangt.
+      - name: Werkzeugnamen in Skills und README
+        if: ${{ !cancelled() }} # auch nach einem Fund oben, damit ein Lauf alles meldet
+        run: node scripts/waechter/werkzeugnamen.mjs
 
   links:
     name: Links

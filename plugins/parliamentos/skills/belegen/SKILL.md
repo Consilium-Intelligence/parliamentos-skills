@@ -1,6 +1,6 @@
 ---
 name: belegen
-version: 1.11.2
+version: 1.11.3
 description: Belegt Aussagen zu Bundestag, Landtagen, Nationalrat und EU-Parlament mit amtlichen Zeilen aus ParliamentOS (Beleg-Kennung, Beleg-Seite, Original) und prüft die fertige Antwort mit pruefe_belege. Use when a user asks, in German or English, what a parliament, faction, minister, MP or MEP said, voted, tabled or asked; about speeches, roll-call votes, bills and printed papers (Drucksachen), German or Austrian state parliaments (Landtage), the Nationalrat, EU politics, lobbying, or a constituency (Wahlkreis) and its MP; or wants quotes, sources or a text with verifiable citations. Typical questions are „Was hat … zu … gesagt?“, „Wie hat die Fraktion … abgestimmt?“, „Welche Drucksachen gibt es zu …?“, „Was macht der Landtag zu …?“, „Wer lobbyiert zu …?“, „Wer vertritt den Wahlkreis …?“.
 ---
 
@@ -44,7 +44,7 @@ Nach ]] folgt ein Leerzeichen oder ein Satzzeichen, nie direkt eine öffnende Kl
 8. Befund melden: Ist das Werkzeug melde_befund verfügbar, meldet die KI damit, was an Daten oder Werkzeugen auffällt: Die Zeile aus get_beleg weicht vom Original ab, ein Treffer kommt ohne Kennung, im Bestand fehlt, was das Original innerhalb der Bestandsgrenze führt, oder eine Werkzeugbeschreibung verspricht etwas anderes als das Ergebnis. Die Meldung besteht aus festen Feldern: Art, Kennung oder Werkzeug, bei einer Abweichung das Merkmal mit dem Wert der Zeile und dem Wert des Originals, sonst eine Auswahl aus der Liste der Art. Die Frage des Nutzers und Angaben über Personen außerhalb der amtlichen Zeile gehören nie hinein. Je Befund eine Meldung; sie zählt nicht im Monatskontingent.
 <!-- KERN-ENDE -->
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.11.2 setzen.
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.11.3 setzen.
 
 ## Werkzeuge dieses Zugangs
 

@@ -97,4 +97,4 @@ European Parliament. The skills `belegen` (citations), `rede-belegen` (speeches,
 
 Privacy policy: https://consiliumos.io/privacy. Help: https://github.com/Consilium-Intelligence/parliamentos-skills/issues.
 
-Version 1.11.2 · Lizenz MIT · Datenschutz: https://consiliumos.io/privacy
+Version 1.11.3 · Lizenz MIT · Datenschutz: https://consiliumos.io/privacy
