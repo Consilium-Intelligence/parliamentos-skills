@@ -3,6 +3,12 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [Unveröffentlicht]
+
+### Hinzugefügt
+- Wächter für Werkzeugnamen: Jeder Name in den Skills und in beiden README muss in der Liste des MCP-Servers stehen
+  (`scripts/waechter/werkzeugnamen.json`). Tippfehler und umbenannte Werkzeuge fallen vor dem Merge auf.
+
 ## [1.11.2] – 2026-12-23
 
 ### Hinzugefügt

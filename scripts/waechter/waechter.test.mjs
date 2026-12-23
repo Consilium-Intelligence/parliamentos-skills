@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,7 @@ import * as geheim from "./geheimnisse.mjs";
 import * as spuren from "./spuren.mjs";
 import { adressen, art } from "./links.mjs";
 import * as readme from "./readme.mjs";
+import * as namen from "./werkzeugnamen.mjs";
 
 const wdh = (z, n) => z.repeat(n);
 const jwt = (nutzlast) => ["eyJhbGciOiJIUzI1NiJ9", Buffer.from(JSON.stringify(nutzlast)).toString("base64url"), wdh("x", 20)].join(".");
@@ -242,5 +243,87 @@ test("README: Exit-Codes 0, 1 und 2 im echten Aufruf", () => {
     assert.equal(lauf().status, 2, "Manifest fehlt");
   } finally {
     rmSync(ordner, { recursive: true, force: true });
+  }
+});
+
+const HIER = dirname(fileURLToPath(import.meta.url));
+const LISTE = JSON.parse(readFileSync(join(HIER, "werkzeugnamen.json"), "utf8"));
+
+test("Werkzeugnamen: Tippfehler und erfundene Namen schlagen an, Bekanntes, Links und Kennungen schweigen", () => {
+  const liste = namen.leseListe(LISTE);
+  const faelle = [
+    ["mit `pruefe_beleg` prüfen", ["pruefe_beleg"]],
+    ["zeige_vorgang, dann zeige_vorgang", ["zeige_vorgang"]],
+    ["Pruefe_belege und größe_x", ["Pruefe_belege", "größe_x"]],
+    ["search_speeches(date_from='2025-01-01'), belegte_antwort, nicht_pruefbar", []],
+    ["https://beispiel.org/a_b?c_d=1 und [x](https://beispiel.org/e_f) dann erfunden_g", ["erfunden_g"]],
+    ["[x](pfad/a_b.md)", ["a_b"]],
+    ["P9_TA(2024)0318, COM_2022_0677, ____", []],
+    ["`search`, `fetch(id)` und search im Satz", []],
+  ];
+  for (const [text, erwartet] of faelle) {
+    assert.deepEqual([...new Set(namen.pruefeInhalt(text, liste).map((f) => f.name))], erwartet, text);
+  }
+  assert.deepEqual(namen.pruefeInhalt("https://beispiel.org/a_b\n\nzeige_a, zeige_a\nzeige_a", liste),
+    [{ name: "zeige_a", zeile: 3 }, { name: "zeige_a", zeile: 4 }]);
+});
+
+test("Werkzeugnamen: search und fetch zählen als Code und nur, solange der Server sie führt", () => {
+  const ohne = namen.leseListe({ ...LISTE, werkzeuge: LISTE.werkzeuge.filter((w) => w !== "fetch") });
+  assert.deepEqual(namen.pruefeInhalt("`search`, `fetch(id)`, `fetch-x` und fetch im Satz", ohne), [{ name: "fetch", zeile: 1 }]);
+});
+
+test("Werkzeugnamen: unvollständige oder zu kleine Liste ist nicht prüfbar", () => {
+  assert.throws(() => namen.leseListe({}), /werkzeuge/);
+  assert.throws(() => namen.leseListe({ ...LISTE, werkzeuge: LISTE.werkzeuge.slice(0, 10) }), /werkzeuge: 10/);
+  assert.throws(() => namen.leseListe({ ...LISTE, felder: [] }), /felder: 0/);
+  assert.throws(() => namen.leseListe({ ...LISTE, prompts: "belegte_antwort" }), /prompts/);
+  assert.throws(() => namen.leseListe({ ...LISTE, feste_woerter: [null] }), /feste_woerter/);
+});
+
+test("Werkzeugnamen: Liste enthält kein Sperrwort", () => {
+  assert.deepEqual(spuren.pruefeInhalt(JSON.stringify(LISTE), spuren.ladeSperrliste()), []);
+});
+
+test("Werkzeugnamen: echter Stand sauber (0), Tippfehler je Datei (1), Liste fehlt oder Text leer (2)", () => {
+  const wurzel = join(HIER, "..", "..");
+  const kopie = mkdtempSync(join(tmpdir(), "werkzeug namen-"));
+  try {
+    for (const p of ["README.md", "CHANGELOG.md", "plugins", "scripts"]) cpSync(join(wurzel, p), join(kopie, p), { recursive: true });
+    execFileSync("git", ["init", "-q"], { cwd: kopie });
+    execFileSync("git", ["add", "-A"], { cwd: kopie });
+    const lauf = () => {
+      // Absoluter Pfad mit Leerzeichen, unter macOS zudem über einen Symlink: main() muss trotzdem anlaufen.
+      const r = spawnSync(process.execPath, [join(kopie, "scripts/waechter/werkzeugnamen.mjs")], { cwd: kopie, encoding: "utf8" });
+      return { code: r.status, text: r.stdout + r.stderr };
+    };
+    const sauber = lauf();
+    assert.equal(sauber.code, 0, sauber.text);
+    assert.match(sauber.text, /sauber/);
+
+    const dateien = execFileSync("git", ["ls-files", "README.md", "plugins/*.md"], { cwd: kopie, encoding: "utf8" }).trim().split("\n");
+    assert.ok(dateien.length >= 5, dateien.join(", "));
+    for (const datei of dateien) {
+      const pfad = join(kopie, datei);
+      const alt = readFileSync(pfad, "utf8");
+      writeFileSync(pfad, alt.replace("pruefe_belege", "pruefe_belegex"));
+      const r = lauf();
+      assert.equal(r.code, 1, `${datei}: ${r.text}`);
+      assert.match(r.text, new RegExp(`FUND ${datei}:\\d+  .*pruefe_belegex`));
+      writeFileSync(pfad, alt);
+    }
+
+    const skill = join(kopie, "plugins/parliamentos/skills/belegen/SKILL.md");
+    const alt = readFileSync(skill, "utf8");
+    writeFileSync(skill, "leer");
+    assert.equal(lauf().code, 2);
+    writeFileSync(skill, alt);
+
+    writeFileSync(join(kopie, "scripts/waechter/werkzeugnamen.json"), "{");
+    assert.equal(lauf().code, 2);
+    rmSync(join(kopie, "scripts/waechter/werkzeugnamen.json"));
+    assert.equal(lauf().code, 2);
+  } finally {
+    rmSync(kopie, { recursive: true, force: true });
   }
 });
