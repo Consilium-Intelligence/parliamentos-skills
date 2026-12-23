@@ -8,7 +8,7 @@
 //
 // Exit 0 sauber · 1 Fund · 2 nicht prüfbar (Liste fehlt, unlesbar oder zu klein; Text fehlt oder nennt kaum Werkzeuge).
 
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getrackteTextdateien, nichtPruefbar, zeileVon } from "./gemeinsam.mjs";
@@ -101,4 +101,5 @@ function main() {
   console.log(`Werkzeugnamen: sauber (${dateien} Dateien, ${liste.werkzeuge.size} Werkzeuge).`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+// realpath: auch über Symlink und Pfade mit Leerzeichen, sonst endete der Wächter still mit 0.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

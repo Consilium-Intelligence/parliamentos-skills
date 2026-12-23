@@ -117,14 +117,14 @@ test("Werkzeugnamen: Liste enthält kein Sperrwort", () => {
 
 test("Werkzeugnamen: echter Stand sauber (0), Tippfehler je Datei (1), Liste fehlt oder Text leer (2)", () => {
   const wurzel = join(HIER, "..", "..");
-  const kopie = mkdtempSync(join(tmpdir(), "werkzeugnamen-"));
+  const kopie = mkdtempSync(join(tmpdir(), "werkzeug namen-"));
   try {
     for (const p of ["README.md", "CHANGELOG.md", "plugins", "scripts"]) cpSync(join(wurzel, p), join(kopie, p), { recursive: true });
     execFileSync("git", ["init", "-q"], { cwd: kopie });
     execFileSync("git", ["add", "-A"], { cwd: kopie });
     const lauf = () => {
-      // Relativer Pfad: Unter macOS ist tmpdir ein Symlink, absolut aufgerufen liefe main() nicht an.
-      const r = spawnSync(process.execPath, ["scripts/waechter/werkzeugnamen.mjs"], { cwd: kopie, encoding: "utf8" });
+      // Absoluter Pfad mit Leerzeichen, unter macOS zudem über einen Symlink: main() muss trotzdem anlaufen.
+      const r = spawnSync(process.execPath, [join(kopie, "scripts/waechter/werkzeugnamen.mjs")], { cwd: kopie, encoding: "utf8" });
       return { code: r.status, text: r.stdout + r.stderr };
     };
     const sauber = lauf();
