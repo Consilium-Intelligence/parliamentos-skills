@@ -1,6 +1,6 @@
 ---
 name: belegen
-version: 1.11.1
+version: 1.11.2
 description: Belegt Aussagen zu Bundestag, Landtagen, Nationalrat und EU-Parlament mit amtlichen Zeilen aus ParliamentOS (Beleg-Kennung, Beleg-Seite, Original) und prüft die fertige Antwort mit pruefe_belege. Use when a user asks, in German or English, what a parliament, faction, minister, MP or MEP said, voted, tabled or asked; about speeches, roll-call votes, bills and printed papers (Drucksachen), German or Austrian state parliaments (Landtage), the Nationalrat, EU politics, lobbying, or a constituency (Wahlkreis) and its MP; or wants quotes, sources or a text with verifiable citations. Typical questions are „Was hat … zu … gesagt?“, „Wie hat die Fraktion … abgestimmt?“, „Welche Drucksachen gibt es zu …?“, „Was macht der Landtag zu …?“, „Wer lobbyiert zu …?“, „Wer vertritt den Wahlkreis …?“.
 ---
 
@@ -37,14 +37,14 @@ Nach ]] folgt ein Leerzeichen oder ein Satzzeichen, nie direkt eine öffnende Kl
 - Jeder Aufruf von pruefe_belege stellt einen Prüfschein aus. Kostenlose Konten haben 20 Prüfscheine im Kalendermonat, die Antwort nennt den Stand.
 - Ist pruefe_belege nicht verfügbar oder das Kontingent aufgebraucht, lautet die letzte Zeile: „n Belegstellen aus ParliamentOS. Prüfung: ungeprüft.“
 
-6. Grenzen: Der Bestand steht unter https://consiliumos.io/quellen. Reden des EU-Parlaments liegen ab 09/2021 vor, Abstimmungen ab 07/2019, Reden von zwölf deutschen Landtagen laufend aus den amtlichen Protokollen (Hamburg, Saarland und Schleswig-Holstein bis 2023, Berlin über search_berlin_speeches), Reden der sechs österreichischen Landtage (Salzburg, Wien, Burgenland, Niederösterreich, Oberösterreich, Steiermark) bis 2026. Findet kein Werkzeug einen Treffer, schreibt die Antwort „kein Bestand in ParliamentOS“ und lässt die Aussage ohne Kennung weg. Ein Stand-Datum nennt die Antwort nur, wo get_beleg es geliefert hat.
+6. Grenzen: Der Bestand steht unter https://consiliumos.io/quellen. Reden des EU-Parlaments liegen ab 09/2021 vor, Abstimmungen ab 07/2019, Reden von zwölf deutschen Landtagen laufend aus den amtlichen Protokollen (Hamburg aus der Parlamentsdatenbank der Bürgerschaft, Saarland und Schleswig-Holstein bis 2023, Berlin über search_berlin_speeches), Reden der sechs österreichischen Landtage (Salzburg, Wien, Burgenland, Niederösterreich, Oberösterreich, Steiermark) bis 2026. Findet kein Werkzeug einen Treffer, schreibt die Antwort „kein Bestand in ParliamentOS“ und lässt die Aussage ohne Kennung weg. Ein Stand-Datum nennt die Antwort nur, wo get_beleg es geliefert hat.
 
 7. Datenschutz: ParliamentOS protokolliert Werkzeugaufrufe mit ihren Parametern (Datenschutzerklärung, Abschnitt 5b). Suchbegriffe enthalten nur, was die Frage braucht, und keine personenbezogenen Daten Dritter darüber hinaus.
 
 8. Befund melden: Ist das Werkzeug melde_befund verfügbar, meldet die KI damit, was an Daten oder Werkzeugen auffällt: Die Zeile aus get_beleg weicht vom Original ab, ein Treffer kommt ohne Kennung, im Bestand fehlt, was das Original innerhalb der Bestandsgrenze führt, oder eine Werkzeugbeschreibung verspricht etwas anderes als das Ergebnis. Die Meldung besteht aus festen Feldern: Art, Kennung oder Werkzeug, bei einer Abweichung das Merkmal mit dem Wert der Zeile und dem Wert des Originals, sonst eine Auswahl aus der Liste der Art. Die Frage des Nutzers und Angaben über Personen außerhalb der amtlichen Zeile gehören nie hinein. Je Befund eine Meldung; sie zählt nicht im Monatskontingent.
 <!-- KERN-ENDE -->
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.11.1 setzen.
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-belegen@1.11.2 setzen.
 
 ## Werkzeuge dieses Zugangs
 
@@ -88,6 +88,7 @@ mit dem Vorjahr rechnet der Prüfer nicht nach; im Absatz einer Budget-Kennung s
 ## Was der Prüfschein bedeutet
 
 Der Prüfschein bestätigt, dass jedes Zitat und jede Angabe so in der amtlichen Zeile steht. Er ist signiert
-(Ed25519), in der Hash-Kette `normos-zitat-validator` verankert und öffentlich unter seinem Link lesbar. Gespeichert
-werden nur der Hash der Antwort, die Kennungen und die Urteile. Die inhaltliche Richtigkeit einer Rede bewertet er
+(Ed25519), in der Hash-Kette `normos-zitat-validator` verankert und öffentlich unter seinem Link lesbar. Zur
+Prüfung geht der ganze Antworttext an den Server von ParliamentOS. Gespeichert werden der Hash der Antwort, die Kennungen
+und die Urteile, bei Abweichungen auch der abweichende Wert (bis 80 Zeichen, Zitate ausgenommen). Die inhaltliche Richtigkeit einer Rede bewertet er
 ausdrücklich nicht.

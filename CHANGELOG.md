@@ -3,7 +3,7 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
-## [Unveröffentlicht]
+## [1.11.2] – 2026-12-23
 
 ### Hinzugefügt
 - README: Abschnitt „Sicherheit“ (deutsch und englisch) zu fremden Texten, zum Prüfweg, zu schreibenden Werkzeugen,
@@ -12,6 +12,11 @@ Die Version des Plugins folgt der Version des Skills `belegen`.
 - Fünfter Wächter `scripts/waechter/readme.mjs`: gleicht Versionsangaben, Dateitabelle, Skillnamen und
   Sicherheitszusagen mit dem Plugin ab, mit `--tag` auch den Git-Tag.
 - CONTRIBUTING: Regel für Versionen und Tags.
+
+### Geändert
+- Skill `belegen` 1.11.1 → 1.11.2: Regel 6 nennt für Reden aus Hamburg die Quelle, die Parlamentsdatenbank der
+  Bürgerschaft. Der Abschnitt zum Prüfschein sagt jetzt, dass der ganze Antworttext zur Prüfung an den Server geht und was
+  davon gespeichert wird.
 
 ### Berichtigt
 - Das README sagte: „Der Antworttext bleibt beim Nutzer.“ Das war falsch. `pruefe_belege` schickt den ganzen Text zur
