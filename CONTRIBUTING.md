@@ -26,6 +26,12 @@ Prüfschein-Links reichen uns zum Nachstellen.
 - Lokal vorab: `node --test scripts/waechter/waechter.test.mjs && node scripts/waechter/geheimnisse.mjs && node scripts/waechter/spuren.mjs && node scripts/waechter/links.mjs && node scripts/waechter/readme.mjs`
 - Sprache: Deutsch oder Englisch. Texte beschreiben, was das Plugin tut.
 
+## Versionen und Tags
+
+Ab 1.11.1 bekommt jede Version einen annotierten Tag `vX.Y.Z` auf dem Merge-Commit von `main`. Vorher prüft
+`node scripts/waechter/readme.mjs --tag vX.Y.Z`, ob der Tag zur Version des Plugins passt. Tags setzt das Team von
+ConsiliumOS.
+
 ## Verhalten
 
 Wir antworten sachlich und erwarten das auch. Beiträge, die Personen herabsetzen, schließen wir.
