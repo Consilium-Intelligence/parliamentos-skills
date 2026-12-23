@@ -5,7 +5,7 @@ und Original, die fertige Antwort mit signiertem Prüfschein.**
 
 [![Wächter](https://github.com/Consilium-Intelligence/parliamentos-skills/actions/workflows/waechter.yml/badge.svg)](https://github.com/Consilium-Intelligence/parliamentos-skills/actions/workflows/waechter.yml)
 [![mcptry: Status und Punkte](https://mcptry.com/badge/io.consiliumos/parliamentos)](https://mcptry.com/servers/io.consiliumos/parliamentos)
-![Plugin-Version](https://img.shields.io/badge/plugin-1.9.0-1f6f5c)
+![Plugin-Version](https://img.shields.io/badge/plugin-1.11.0-1f6f5c)
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-1f6f5c)
 
 [English below](#english)
@@ -19,7 +19,16 @@ und Original, die fertige Antwort mit signiertem Prüfschein.**
 ```
 
 Mit `/mcp` meldest du dich bei ParliamentOS an. Das kostenlose Konto legst du dort in zwei Minuten an: 100 Aufrufe
-und 20 Prüfscheine im Monat, mit den Werkzeugen `search`, `fetch`, `get_beleg` und `pruefe_belege`.
+und 20 Prüfscheine im Monat, mit zehn Werkzeugen:
+
+| Aufgabe | Werkzeuge |
+|---|---|
+| Suchen und öffnen | `search`, `fetch`, `get_beleg` |
+| Prüfen | `pruefe_belege` |
+| Reden, Drucksachen, namentliche Abstimmungen | `search_speeches`, `search_drucksachen`, `search_bundestag_abstimmungen` |
+| Abgeordnete und Wahlkreise | `get_mdb_profile`, `get_mdb_vote`, `find_wahlkreis` |
+
+Dazu kommt `melde_befund` für Abweichungen und Lücken; Meldungen zählen nicht im Monatskontingent.
 
 **Andere Clients** (claude.ai, ChatGPT, weitere MCP-Clients): Connector mit der Adresse
 `https://slbysjtdcfwilupwqerr.supabase.co/functions/v1/parliamentos-mcp` hinzufügen. Dieselben Regeln wie im Skill
@@ -66,6 +75,8 @@ Was eine Kennung ist und welche Belegarten geprüft werden: https://consiliumos.
 | Datei | Inhalt |
 |---|---|
 | `plugins/parliamentos/skills/belegen/SKILL.md` | Die Regeln: erst suchen, dann schreiben, Zitierformat, Prüfschritt |
+| `plugins/parliamentos/skills/rede-belegen/SKILL.md` | Reden, Bilanzen und Dossiers mit Belegen, zugeschnitten auf das gemessene Sprechtempo |
+| `plugins/parliamentos/skills/eu-verfahren-belegen/SKILL.md` | Lebenslauf eines EU-Gesetzgebungsverfahrens, Station für Station |
 | `plugins/parliamentos/.mcp.json` | Connector zu ParliamentOS, Anmeldung per OAuth |
 | `plugins/parliamentos/.claude-plugin/plugin.json` | Manifest für Claude Code |
 
@@ -106,7 +117,9 @@ answer gets a signed verification certificate.**
 ```
 
 `/mcp` signs you in to ParliamentOS. The free account takes two minutes: 100 calls and 20 certificates per month,
-with the tools `search`, `fetch`, `get_beleg` and `pruefe_belege`. Other MCP clients (claude.ai, ChatGPT and more)
+with ten tools: `search`, `fetch`, `get_beleg`, `pruefe_belege`, `search_speeches`, `search_drucksachen`,
+`search_bundestag_abstimmungen`, `get_mdb_profile`, `get_mdb_vote` and `find_wahlkreis`. The tool `melde_befund`
+reports data errors and gaps; reports do not count towards the monthly quota. Other MCP clients (claude.ai, ChatGPT and more)
 connect to `https://slbysjtdcfwilupwqerr.supabase.co/functions/v1/parliamentos-mcp`; the same rules ship as the
 prompt `belegte_antwort`.
 
@@ -114,7 +127,8 @@ prompt `belegte_antwort`.
 
 The skill `belegen` ("to cite") teaches the model to search first, write second, attach the citation ID of the
 matching official record to each statement, and submit the finished answer to `pruefe_belege`. The certificate
-above was issued for exactly the example answer shown in the German section.
+above was issued for exactly the example answer shown in the German section. Two more skills build on it:
+`rede-belegen` for speeches, records and dossiers, and `eu-verfahren-belegen` for the life cycle of an EU procedure.
 
 ### What the certificate covers
 

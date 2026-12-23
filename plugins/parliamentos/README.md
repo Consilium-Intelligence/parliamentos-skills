@@ -22,4 +22,4 @@ gibt es unter https://consiliumos.io/mcp.
 Die Skills arbeiten mit den Werkzeugen, die das Konto enthält. Punkte, deren Werkzeug fehlt, kennzeichnen sie als „in
 diesem Zugang nicht verfügbar“; „kein Bestand in ParliamentOS“ steht nur nach einer Suche ohne Treffer.
 
-Version 1.10.0 · Lizenz MIT · Datenschutz: https://consiliumos.io/privacy
+Version 1.11.0 · Lizenz MIT · Datenschutz: https://consiliumos.io/privacy

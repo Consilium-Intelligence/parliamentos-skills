@@ -3,6 +3,18 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.11.0] – 2026-12-23
+
+### Geändert
+- Skill `belegen` 1.10.0 → 1.11.0: Beleg-Vertrag v30 mit dreiunddreißig Belegarten. Neu ist `eu-foerder` für
+  EU-Förderfälle (Titel, Beschreibung, Laufzeit, förderfähige Gesamtkosten und EU-Anteil laut Quelle). Prozentwerte prüft
+  `pruefe_belege` jetzt im Text der Kennung, die im selben Satz folgt. In gegliederten Antworten steht der Zustand als
+  letzte Zeile des Abschnitts.
+- Skill `eu-verfahren-belegen` 1.3.0 → 1.4.0: Die erste Überschrift nennt den amtlichen Titel mit Kennung, der Zustand
+  steht je Abschnitt in einer eigenen Zeile, und jede Person bekommt für ihr Votum einen eigenen Satzteil mit eigener
+  Kennung. Konsultationen tragen den Vermerk „belegt (ohne Kennung, ungeprüft)“. Die Linkliste folgt nach dem Prüflauf.
+- README nennt alle zehn Werkzeuge des kostenlosen Kontos und alle drei Skills.
+
 ## [1.10.0] – 2026-12-18
 
 ### Geändert
