@@ -22,8 +22,8 @@ Prüfschein-Links reichen uns zum Nachstellen.
 
 ## Pull Requests
 
-- Die Wächter (Plugin und Marktplatz, Geheimnisse, Spuren, Links) laufen bei jedem Pull Request und müssen grün sein.
-- Lokal vorab: `node --test scripts/waechter/waechter.test.mjs && node scripts/waechter/geheimnisse.mjs && node scripts/waechter/spuren.mjs && node scripts/waechter/links.mjs`
+- Die Wächter (Plugin und Marktplatz, Geheimnisse, Spuren, Links, README) laufen bei jedem Pull Request und müssen grün sein.
+- Lokal vorab: `node --test scripts/waechter/waechter.test.mjs && node scripts/waechter/geheimnisse.mjs && node scripts/waechter/spuren.mjs && node scripts/waechter/links.mjs && node scripts/waechter/readme.mjs`
 - Sprache: Deutsch oder Englisch. Texte beschreiben, was das Plugin tut.
 
 ## Verhalten
