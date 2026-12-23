@@ -1,7 +1,7 @@
 ---
 name: rede-belegen
-version: 1.2.0
-description: Schreibt Reden, Bilanzen und Dossiers zu Abgeordneten, Ministerinnen und Ministern mit Belegen aus ParliamentOS. Fragt alle Belegarten ab, schneidet die Rede am gemessenen Sprechtempo zu und prüft Belegliste und Rede mit pruefe_belege. Use when a user wants a speech, a record, a dossier or a compilation of what a German, Austrian or EU politician said, voted or tabled on a topic.
+version: 1.2.1
+description: Schreibt Reden, Bilanzen und Dossiers zu Abgeordneten, Ministerinnen und Ministern mit Belegen aus ParliamentOS. Fragt alle Belegarten ab, schneidet die Rede am gemessenen Sprechtempo zu und prüft Belegliste und Rede mit pruefe_belege. Use when a user wants, in German or English, a speech, a record, a dossier or a compilation of what a German, Austrian or EU politician said, voted or tabled on a topic. Typical requests are „Schreib eine Rede für … zu …“, „Zieh Bilanz, was Ministerin … zu … getan hat“, „Stell ein Dossier über … zusammen“, „Write a five-minute speech on …“.
 ---
 
 # Rede mit Belegen

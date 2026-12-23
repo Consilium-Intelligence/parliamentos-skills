@@ -1,7 +1,7 @@
 ---
 name: eu-verfahren-belegen
-version: 1.3.0
-description: Belegt den Lebenslauf eines EU-Gesetzgebungsverfahrens mit amtlichen Zeilen aus ParliamentOS, Station für Station vom Kommissionsdokument über EWSA und AdR, Ausschuss, Abstimmung und angenommenen Text bis zur Zuleitung an den Bundestag, und prüft die fertige Antwort mit pruefe_belege. Use when a user asks how an EU regulation or directive came about, where an EU procedure stands, who voted how in the European Parliament, when the Bundestag received an EU proposal, or wants a verifiable timeline or dossier of an EU procedure.
+version: 1.4.1
+description: Belegt den Lebenslauf eines EU-Gesetzgebungsverfahrens mit amtlichen Zeilen aus ParliamentOS, Station für Station vom Kommissionsdokument über EWSA und AdR, Ausschuss, Abstimmung und angenommenen Text bis zur Zuleitung an den Bundestag, und prüft die fertige Antwort mit pruefe_belege. Use when a user asks, in German or English, how an EU regulation or directive came about, where an EU procedure stands, who voted how on it in the European Parliament, whom the rapporteur met, when the Bundestag received an EU proposal, or wants a verifiable timeline or dossier of an EU procedure. Typical questions are „Wie ist die Verordnung … entstanden?“, „Wo steht die Richtlinie …?“, „Wer hat Einfluss auf das EU-Gesetz … genommen?“, „Erstelle ein Dossier zum Verfahren 2022/0396(COD)“.
 ---
 
 # EU-Verfahren belegen mit ParliamentOS
@@ -64,7 +64,8 @@ liegen bei der Autorin oder dem Autor.
 
 7. **Schlusskontrolle, dann prüfen.** Zuerst die Schlusskontrolle unten. Danach die fertige Antwort mit `pruefe_belege`
    prüfen, bei „gesperrt“ die genannten Stellen korrigieren und einmal erneut prüfen. Die Fußzeile des Prüfscheins
-   steht unverändert als letzte Zeile unter dem Text.
+   steht unverändert als letzte Zeile unter dem Text. Geprüft wird der Text bis einschließlich „Lücken“. Die Linkliste gehört
+   nicht in den Prüflauf; sie kommt danach zwischen Text und Fußzeile.
    Passt der Text nicht in einen Aufruf, wird er an den Überschriften in Abschnitte geteilt. Jeder Abschnitt zählt für
    sich: ein Prüflauf, nach „gesperrt“ ein zweiter nur für diesen Abschnitt. Jeder Abschnitt schließt mit der
    unveränderten Fußzeile seines eigenen freigegebenen Prüfscheins; eine zusammengerechnete Fußzeile gibt es nicht. Als Zahl der
@@ -83,13 +84,15 @@ Checkliste fertige Sätze, je Punkt einen Zustand und die Auswahlregeln. So wird
    Berichtigungen, Entwürfe im Komitologie-Register. Hinweise selbst sind Arbeitsanweisungen und gehören nicht ins Dossier.
 3. Zustände auflösen: „nicht gefunden, bitte suchen“ sagt nur, dass der feste Weg des Lebenslaufs nichts fand, und steht nie
    im Dossier. Den Suchaufruf aus dem Hinweis ausführen, bei leerem Ergebnis einen zweiten Suchweg mit deutschem Stichwort.
-   Mit Treffer ist der Punkt „belegt“, nach zwei leeren Suchen „leer“ mit beiden Suchwegen. Kandidaten aus Punkt 3 vor der
-   Aufnahme mit `get_beleg` auf ihren Bezug prüfen. „Noch nicht erreicht“ heißt „entfällt (laufend)“. Bei „Abruf
+   Mit Treffer ist der Punkt „belegt“, nach zwei leeren Suchen „leer“ mit beiden Suchwegen. Kandidaten aus Punkt 3 und ihre
+   Reden in Punkt 17 stehen ohne Klammern; vor der Aufnahme mit `get_beleg` auf ihren Bezug prüfen, dann in Klammern zitieren. „Noch nicht erreicht“ heißt „entfällt (laufend)“. Bei „Abruf
    fehlgeschlagen“ den Aufruf wiederholen; bleibt der Zustand, den Punkt nach der Tabelle unten selbst abfragen.
 4. Zählungen aus den Hinweisen (Anträge, Treffen, Berichtigungen) als Zählung des Bestands ohne Kennung kennzeichnen.
 
 **Freie Vertiefung.** Was darüber hinausgeht (Lobbyregister, weitere Anträge, Stimmen oder Reden, Nebenabstimmungen),
 steht gesammelt in einem Abschnitt „Vertiefung“ nach Punkt 17. So bleibt der Pflichtkern in jedem Lauf gleich.
+
+**Erste Überschrift.** Die erste Überschrift nennt den amtlichen Titel des Rechtsakts aus eu-rechtsakt bis zum ersten Komma nach dem Gegenstand, ohne „zur Änderung …“ und „zur Aufhebung …“, z. B. „Verordnung (EU) 2025/40 über Verpackungen und Verpackungsabfälle“; bei einem laufenden Verfahren den Titel des Kommissionsvorschlags aus eu-kom. Hinter dem Titel steht die Kennung der Zeile, die ihn trägt. Überschriften wie „Dossier mit …“ oder „Dossier: Die EU-…verordnung“ entfallen.
 
 **Überblick.** Vor Punkt 1 darf ein Überblick von höchstens fünf Sätzen stehen. Er fasst nur zusammen, was in den 17 Punkten
 steht, und jede Sachaussage trägt dort dieselbe Kennung wie unten. Neue Tatsachen und neue Kennungen gehören in die Punkte.
@@ -102,7 +105,8 @@ unten, je Station mit der dort genannten Belegart.
 
 Jeder Punkt endet in genau einem von fünf Zuständen:
 
-- **belegt:** Aussage mit Kennung.
+- **belegt:** Aussage mit Kennung. Einzige Ausnahme ist Punkt 1: Für Konsultationen gibt es keine Kennung, dort steht „belegt
+  (ohne Kennung, ungeprüft)“.
 - **leer:** „kein Bestand in ParliamentOS“ mit Suchweg, etwa „(search_eu_ausschuss_stellungnahmen, Verfahrensnummer)“.
   Nur nach einer Suche mit dem Werkzeug des Punktes, die ohne Treffer endete.
 - **nicht verfügbar:** „in diesem Zugang nicht verfügbar“ mit dem Namen des fehlenden Werkzeugs. Es wurde nicht gesucht;
@@ -112,10 +116,11 @@ Jeder Punkt endet in genau einem von fünf Zuständen:
   „zurückgezogen“.
 
 Ist nur ein Teil des Punktes gedeckt, gilt er als belegt, und der fehlende Teil steht mit seinem Zustand unter „Lücken“.
+Der Zustand steht als letzte Zeile des Abschnitts in der Form „Zustand: …“, als eigener Absatz aus genau diesem einen Satz.
 
 | Nr. | Pflichtpunkt | Aufruf | Im Dossier steht |
 |---|---|---|---|
-| 1 | Konsultation | `search_eu_konsultationen` mit deutschem Titel, danach mit englischem Stichwort, `status: "ALL"`, `include_feedback: true` | Zeitraum, Zahl der Beiträge; ohne Kennung, daher als ungeprüft kennzeichnen |
+| 1 | Konsultation | `search_eu_konsultationen` mit deutschem Titel, danach mit englischem Stichwort, `status: "ALL"`, `include_feedback: true` | Zeitraum, Zahl der Beiträge; ohne Kennung. Zustand mit Treffer: „belegt (ohne Kennung, ungeprüft)“, nach zwei leeren Suchen „leer“ |
 | 2 | Vorschlag der Kommission | `get_eu_vorgang` mit `reference` | Datum der Annahme (`eu-kom`) |
 | 3 | Bundestag zum Vorschlag | `get_eu_vorgang`; `search_drucksachen` mit `"JJJJ/NNNN" OR "KOM(JJJJ) NNN"` und dem Stichwort | Zuleitung (`bt-vpos`), Überweisungsdrucksache mit Ausschüssen (`ds`), je Antrag die Drucksache (`ds`) und das Ergebnis (`bt-vorgang`) |
 | 4 | Bundesrat zum Vorschlag | `search_drucksachen` mit deutschem Titel: Vorlage N/JJ, Empfehlungen N/1/JJ, Beschluss N/JJ(B) | Zuleitung (`bt-vpos`), je Drucksache Nummer und Datum, Kernforderung des Beschlusses (`ds`) |
@@ -211,7 +216,9 @@ Vor `pruefe_belege` abhaken; was offen ist, wird nachgeholt:
   diesem Tag lag, übernimmt die Antwort wörtlich aus der Zeile von `get_eu_vorgang`.
 - **Die Verfahrensnummer** (`2022/0396(COD)`) ist eine harte Angabe. Sie braucht im selben Absatz eine Kennung
   `eu-verfahren`, `ep-abst` oder `ep-stimme`, deren Zeile sie trägt.
-- **Stimmenzahlen** stehen vor `ep-abst`, das Votum einer Person vor `ep-stimme`.
+- **Stimmenzahlen** stehen vor `ep-abst`, das Votum einer Person vor `ep-stimme`. Je Person ein eigener Satzteil mit eigener
+  Kennung: „A stimmte am … mit Ja [[…]], B stimmte am … mit Ja [[…]]“. Mehrere Namen vor einem gemeinsamen „stimmten mit
+  Ja“ sperrt der Prüfer (`votum_nicht_lesbar`).
 - **Links.** Der Aufruf mit `lebenslauf: true` endet mit einer Linkliste zu seinen Kennungen; sie kommt unverändert in die
   Belegliste. Der Block „Stationen mit Beleg“ nennt die Kennungen. Den Original-Link jeder Kennung liefert `get_beleg`;
   die Belegliste am Ende übernimmt ihn von dort, und eine Kennung ohne abgerufenen Link trägt nur die Beleg-Seite.
@@ -238,4 +245,4 @@ Vor `pruefe_belege` abhaken; was offen ist, wird nachgeholt:
 > [[beleg:eu-kom:COM_2022_0677]] Beleg: https://consiliumos.io/beleg/eu-kom/COM_2022_0677, Original: Link aus get_beleg
 > [[beleg:eu-verfahren:2022-0396]] Beleg: https://consiliumos.io/beleg/eu-verfahren/2022-0396, Original: Link aus get_beleg
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-eu-verfahren-belegen@1.3.0 setzen; der Wert aus dem Skill `belegen` entfällt dann.
+Beim Aufruf von pruefe_belege das Feld regeln auf skill-eu-verfahren-belegen@1.4.1 setzen; der Wert aus dem Skill `belegen` entfällt dann.

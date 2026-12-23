@@ -11,15 +11,18 @@ import { readFileSync } from "node:fs";
 /** Binärdateien, die kein Wächter als Text liest. */
 const BINAER = /\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|woff2?|ttf|mp4)$/i;
 
-/** Getrackte Textdateien. Was nicht im Index liegt, wird auch nicht veröffentlicht. */
-export function getrackteTextdateien({ ohne = [] } = {}) {
-  let liste;
+/** Pfade aller getrackten Dateien. Was nicht im Index liegt, wird auch nicht veröffentlicht. */
+export function getrackteDateien() {
   try {
-    liste = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
+    return execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
   } catch (e) {
     nichtPruefbar(`git ls-files: ${e.message}`);
   }
-  return liste
+}
+
+/** Getrackte Textdateien samt Inhalt. */
+export function getrackteTextdateien({ ohne = [] } = {}) {
+  return getrackteDateien()
     .filter((p) => !BINAER.test(p))
     .filter((p) => !ohne.some((re) => re.test(p)))
     .map((pfad) => ({ pfad, inhalt: readFileSync(pfad, "utf8") }));
