@@ -3,6 +3,13 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.11.1] – 2026-12-23
+
+### Geändert
+- Alle drei Skills beschreiben in ihrer Kopfzeile genauer, wann Claude sie von selbst lädt: Fragen auf Deutsch und
+  Englisch zu Reden, namentlichen Abstimmungen, Drucksachen, Landtagen, Nationalrat, EU, Lobby und Wahlkreisen, mit
+  Beispielfragen. Die Regeln bleiben gleich. `belegen` 1.11.1, `eu-verfahren-belegen` 1.4.1, `rede-belegen` 1.2.1.
+
 ## [1.11.0] – 2026-12-23
 
 ### Geändert
