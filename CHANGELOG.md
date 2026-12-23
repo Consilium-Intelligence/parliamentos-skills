@@ -3,11 +3,16 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
-## [Unveröffentlicht]
+## [1.11.3] – 2026-12-23
 
 ### Hinzugefügt
 - Wächter für Werkzeugnamen: Jeder Name in den Skills und in beiden README muss in der Liste des MCP-Servers stehen
   (`scripts/waechter/werkzeugnamen.json`). Tippfehler und umbenannte Werkzeuge fallen vor dem Merge auf.
+
+### Geändert
+- Skill `eu-verfahren-belegen` 1.4.2: Das Beispiel für „kein Bestand“ besteht jetzt den eigenen Prüfer.
+- Skill `rede-belegen` 1.2.2: setzt sein eigenes Etikett am Prüfschein.
+- Skill `belegen` 1.11.3: nur die Versionsnummer, damit das Plugin eine neue Version trägt.
 
 ## [1.11.2] – 2026-12-23
 

@@ -237,6 +237,8 @@
     "votum_nicht_lesbar"
   ],
   "prompts": [
-    "belegte_antwort"
+    "belegte_antwort",
+    "eu_verfahren_belegt",
+    "rede_belegt"
   ]
 }
