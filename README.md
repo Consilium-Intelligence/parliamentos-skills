@@ -134,8 +134,9 @@ Was ein Prüfschein bestätigt und was beim Leser bleibt, steht unter
 |---|---|---|
 | Scaleway, Paris | Suchtext | Suche nach Bedeutung, etwa in Reden |
 | EU-Kommission | Suchbegriff | `search_eu_konsultationen` |
-| Anthropic | Angaben aus dem Aufruf, etwa Thema oder Institution | nur `generate_at_anfrage` und `generate_at_stellungnahme` (Tarif Professional) |
+| Anthropic | Angaben aus dem Aufruf, etwa Thema oder Institution | nur `generate_at_anfrage` und `generate_at_stellungnahme` (ab Tarif Professional) |
 | Mailversand | Mailadresse und Thema des Alerts | nur `create_alert` (API-Schlüssel) |
+| Webhook-Adresse, die du angibst | Daten des Alerts | nur `create_alert`, auf Wunsch |
 
 Dein KI-Anbieter verarbeitet Fragen und Werkzeugantworten nach seinen eigenen Bedingungen. Speicherfristen und deine
 Rechte: Datenschutzerklärung, Abschnitt 5b, https://consiliumos.io/privacy.
@@ -233,8 +234,8 @@ in the Supabase data centre closest to it. If it comes through an AI provider's 
 
 Some tools pass data on: Scaleway in Paris receives the search text for searches by meaning; the European Commission
 receives the search term from `search_eu_konsultationen`; Anthropic receives details of the call, such as topic or
-institution, only from `generate_at_anfrage` and `generate_at_stellungnahme` (Professional plan); our mail delivery
-receives the address and topic from `create_alert` (API key).
+institution, only from `generate_at_anfrage` and `generate_at_stellungnahme` (Professional plan and above); our mail delivery
+receives the address and topic from `create_alert` (API key); a webhook address you specify there receives the alert data.
 
 Your AI provider processes questions and tool answers under its own terms. Retention periods and your rights: privacy
 policy, section 5b, https://consiliumos.io/privacy.

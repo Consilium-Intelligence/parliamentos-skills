@@ -49,12 +49,13 @@ diesem Zugang nicht verfügbar“; „kein Bestand in ParliamentOS“ steht nur 
   in festen Feldern; der Skill weist Claude an, das von sich aus zu tun und deine Frage wegzulassen. `create_alert`
   gibt es nur mit API-Schlüssel, es speichert eine Mailadresse und verschickt Mails.
 - **Protokoll:** Jeder ausgeführte Werkzeugaufruf wird mit Konto und Parametern gespeichert, also auch mit
-  Suchbegriffen. Leere Treffer, gesperrte Scheine und abgelehnte Aufrufe halten wir ohne Suchbegriffe fest.
+  Suchbegriffen. Leere Treffer, gesperrte Scheine und abgelehnte Aufrufe halten wir zusätzlich fest, dort ohne Suchbegriffe.
 - **Ort:** Gespeichert wird bei Supabase in Frankfurt am Main. Kommt ein Aufruf über Server eines KI-Anbieters in den
   USA, wird er dort verarbeitet.
 - **Weitergabe:** Suchtext an Scaleway in Paris (Suche nach Bedeutung), Suchbegriff an die EU-Kommission
   (`search_eu_konsultationen`), Angaben aus dem Aufruf an Anthropic (nur `generate_at_anfrage` und
-  `generate_at_stellungnahme`), Mailadresse und Thema an den Mailversand (nur `create_alert`).
+  `generate_at_stellungnahme`), Mailadresse und Thema an den Mailversand (nur `create_alert`), auf Wunsch auch
+  Alert-Daten an eine von dir angegebene Webhook-Adresse.
 - **Zugang:** Anmeldung per OAuth; der Client erhält Nutzerkennung und Mailadresse. Zum Beenden die Verbindung im
   Client trennen. Einen API-Schlüssel nur im Header senden, nie in der Adresse.
 - **Lokal:** Das Plugin enthält Text und die Verbindungsadresse, keine Hooks und keine Skripte. `rede-belegen` lässt
@@ -82,12 +83,13 @@ European Parliament. The skills `belegen` (citations), `rede-belegen` (speeches,
 - `melde_befund` reports data errors and gaps to us in fixed fields; the skill tells Claude to do this on its own and
   to leave your question out. `create_alert` (API key only) stores an email address and sends mail.
 - Every executed call is logged with account and parameters, including search terms. Empty results, rejected
-  certificates and declined calls are recorded without search terms.
+  certificates and declined calls are also recorded, there without search terms.
 - Data is stored with Supabase in Frankfurt, Germany. Calls that arrive through an AI provider's servers in the USA are
   processed there.
 - Passed on: search text to Scaleway in Paris (search by meaning), search term to the European Commission
   (`search_eu_konsultationen`), call details to Anthropic (only `generate_at_anfrage` and
-  `generate_at_stellungnahme`), address and topic to our mail delivery (only `create_alert`).
+  `generate_at_stellungnahme`), address and topic to our mail delivery (only `create_alert`), and on request
+  alert data to a webhook address you specify.
 - Sign-in uses OAuth; the client receives your user ID and email address. Disconnect in your client to end access. Send
   an API key only in the header, never in the URL.
 - Locally, the plugin contains text and the connection address, with no hooks and no scripts. `rede-belegen` has

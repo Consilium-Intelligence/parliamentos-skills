@@ -9,8 +9,8 @@ Die Version des Plugins folgt der Version des Skills `belegen`.
 - README: Abschnitt „Sicherheit“ (deutsch und englisch) zu fremden Texten, zum Prüfweg, zu schreibenden Werkzeugen,
   zum Zugang und zum entfernten Dienst, je mit Risiko und Verhaltensregel.
 - Plugin-README: Beispielfrage je Skill, Hilfe bei Problemen, „Sicherheit und Daten“ und ein englischer Teil.
-- Fünfter Wächter `scripts/waechter/readme.mjs`: gleicht Versionsangaben, Dateitabelle und Skillnamen mit dem Plugin ab,
-  mit `--tag` auch den Git-Tag.
+- Fünfter Wächter `scripts/waechter/readme.mjs`: gleicht Versionsangaben, Dateitabelle, Skillnamen und
+  Sicherheitszusagen mit dem Plugin ab, mit `--tag` auch den Git-Tag.
 - CONTRIBUTING: Regel für Versionen und Tags.
 
 ### Berichtigt

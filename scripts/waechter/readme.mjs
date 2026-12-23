@@ -2,13 +2,16 @@
 // Wächter 5: README. Hält Versionsangaben und Dateitabelle auf dem Stand des Plugins.
 //
 // Quelle der Wahrheit ist die Version in plugins/parliamentos/.claude-plugin/plugin.json. Verglichen werden:
-//   Versionsabzeichen im README, Eintrag im Marktplatz, Versionszeile im Plugin-README, oberster Eintrag im CHANGELOG
+//   Version des Skills belegen, Versionsabzeichen im README, Eintrag im Marktplatz, Versionszeile im Plugin-README, oberster Eintrag im CHANGELOG
 // Dazu die Vollständigkeit:
 //   Dateitabelle „Was im Plugin steckt“: jeder Skill, .mcp.json und plugin.json stehen darin, jeder Pfad ist getrackt
 //   Skillnamen: jeder steht im englischen Teil des README und im Plugin-README, als `name` oder **name**
 //     (die Auszeichnung ist nötig, weil „belegen“ auch ein gewöhnliches Verb ist)
 //
+//   Zusagen des README: Abschnitte „Sicherheit“ und „Security“ vorhanden, im Plugin keine Hooks und keine Skripte
+//
 // Vor dem Setzen eines Git-Tags: node scripts/waechter/readme.mjs --tag vX.Y.Z
+// Der Abschnitt „[Unveröffentlicht]“ im CHANGELOG muss dann leer sein, sonst enthielte der Tag Unbenanntes.
 // Ohne --tag wird kein Tag geprüft. Der Wächter braucht kein Netz.
 //
 // Exit 0 sauber · 1 Fund · 2 nicht prüfbar (Datei fehlt, JSON kaputt, falscher Aufruf).
@@ -20,6 +23,10 @@ const PLUGIN = "plugins/parliamentos";
 export const MANIFEST = `${PLUGIN}/.claude-plugin/plugin.json`;
 export const MARKTPLATZ = ".claude-plugin/marketplace.json";
 export const PLUGIN_README = `${PLUGIN}/README.md`;
+
+const BELEGEN = `${PLUGIN}/skills/belegen/SKILL.md`;
+/** Ausführbares im Plugin; das README sagt zu, dass es dort nichts davon gibt. */
+const AUSFUEHRBAR = new RegExp(`^${PLUGIN}/((hooks|scripts|bin)/|.*\\.(sh|zsh|bash|py|rb|m?js|cjs|ts|ps1)$)`);
 
 const ABSCHNITT = "## Was im Plugin steckt";
 const ENGLISCH = '<a id="english"></a>';
@@ -42,7 +49,7 @@ export function tabellenpfade(readme) {
 export const nenntSkill = (text, name) => text.includes(`\`${name}\``) || text.includes(`**${name}**`);
 
 /** Vergleicht einen eingelesenen Stand; jeder Fund nennt Datei, Regel, Soll und Ist. */
-export function pruefeStand({ version, getrackt, marktplatz, readme, pluginReadme, changelog, tag }) {
+export function pruefeStand({ version, skillVersion, manifestHooks = false, getrackt, marktplatz, readme, pluginReadme, changelog, tag }) {
   const funde = [];
   const fund = (datei, regel, soll, ist = "fehlt") => funde.push({ datei, regel, soll, ist });
   const gleich = (datei, regel, ist, soll = version) => ist === soll || fund(datei, regel, soll, ist);
@@ -52,10 +59,21 @@ export function pruefeStand({ version, getrackt, marktplatz, readme, pluginReadm
   if (abzeichen.length === 0) fund("README.md", "Versionsabzeichen", version);
   for (const a of abzeichen) gleich("README.md", "Versionsabzeichen", a);
 
+  gleich(BELEGEN, "Version des Skills", skillVersion);
   gleich(MARKTPLATZ, "Version im Eintrag parliamentos", marktplatz?.plugins?.find?.((p) => p?.name === "parliamentos")?.version);
   gleich(PLUGIN_README, "Versionszeile", pluginReadme.match(/^Version (\d+\.\d+\.\d+\S*)/m)?.[1]);
   gleich("CHANGELOG.md", "Oberster Versionseintrag", changelog.match(/^## \[(\d+\.\d+\.\d+[^\]]*)\]/m)?.[1]);
-  if (tag !== undefined) gleich("Git-Tag", "Tag", tag, `v${version}`);
+  if (tag !== undefined) {
+    gleich("Git-Tag", "Tag", tag, `v${version}`);
+    const offen = changelog.match(/^## \[Unveröffentlicht\][^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1].trim();
+    if (offen) fund("CHANGELOG.md", "Abschnitt [Unveröffentlicht]", "leer vor dem Tag", `${offen.split("\n").length} Zeilen`);
+  }
+
+  for (const p of getrackt.filter((p) => AUSFUEHRBAR.test(p))) fund("README.md", "Hooks oder Skripte im Plugin", "keine", p);
+  if (manifestHooks) fund(MANIFEST, "Hooks oder Skripte im Plugin", "keine", "Feld hooks");
+  for (const titel of ["## Sicherheit", "### Security"]) {
+    if (!readme.split(/\r?\n/).includes(titel)) fund("README.md", "Sicherheitsabschnitt", titel);
+  }
 
   const skills = getrackt.filter((p) => SKILL.test(p));
   const pfade = tabellenpfade(readme);
@@ -97,7 +115,8 @@ function main() {
   } catch (e) {
     nichtPruefbar(e.message);
   }
-  const version = lies(MANIFEST, JSON.parse)?.version;
+  const manifest = lies(MANIFEST, JSON.parse);
+  const version = manifest?.version;
   if (typeof version !== "string" || !version) nichtPruefbar(`${MANIFEST}: keine Version`);
   const getrackt = getrackteDateien();
   const anzahl = getrackt.filter((p) => SKILL.test(p)).length;
@@ -105,6 +124,8 @@ function main() {
 
   const funde = pruefeStand({
     version,
+    skillVersion: lies(BELEGEN).match(/^version: (\S+)$/m)?.[1],
+    manifestHooks: manifest.hooks !== undefined,
     getrackt,
     marktplatz: lies(MARKTPLATZ, JSON.parse),
     readme: lies("README.md"),

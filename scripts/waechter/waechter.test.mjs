@@ -84,6 +84,7 @@ function stand({ version = "1.10.0", abzeichen = version, tabelle = SKILLS } = {
   return {
     version,
     getrackt: ["README.md", "CHANGELOG.md", readme.MANIFEST, readme.MARKTPLATZ, readme.PLUGIN_README, "plugins/parliamentos/.mcp.json", ...SKILLS.map(skillPfad)],
+    skillVersion: version,
     marktplatz: { plugins: [{ name: "parliamentos", version }] },
     readme: [
       `![Plugin-Version](https://img.shields.io/badge/plugin-${abzeichen}-1f6f5c)`,
@@ -95,8 +96,10 @@ function stand({ version = "1.10.0", abzeichen = version, tabelle = SKILLS } = {
       "| `plugins/parliamentos/.mcp.json` | Connector |",
       `| \`${readme.MANIFEST}\` | Manifest |`,
       "",
+      "## Sicherheit",
       "## Datenschutz",
       '<a id="english"></a>',
+      "### Security",
       "The skill `belegen` and the skill `rede-belegen`.",
     ].join("\n"),
     pluginReadme: `Skill **belegen**, darauf baut **rede-belegen** auf.\n\nVersion ${version} · Lizenz MIT\n`,
@@ -164,6 +167,30 @@ test("README: jeder Skill steht im englischen Teil und im Plugin-README; rede-be
   einFund({ ...s, readme: s.readme.replace('<a id="english"></a>', "") }, { datei: "README.md", soll: '<a id="english"></a>', ist: "fehlt" });
 });
 
+test("README: Version des Skills belegen weicht ab", () => {
+  einFund({ ...stand(), skillVersion: "1.9.3" }, { datei: skillPfad("belegen"), soll: "1.10.0", ist: "1.9.3" });
+  einFund({ ...stand(), skillVersion: undefined }, { datei: skillPfad("belegen"), ist: "fehlt" });
+});
+
+test("README: Tag erst, wenn unter [Unveröffentlicht] nichts mehr steht", () => {
+  const s = stand();
+  const offen = { ...s, changelog: s.changelog.replace("## [1.10.0]", "## [Unveröffentlicht]\n\n- Neu\n\n## [1.10.0]") };
+  assert.deepEqual(readme.pruefeStand(offen), []);
+  einFund({ ...offen, tag: "v1.10.0" }, { datei: "CHANGELOG.md", soll: "leer vor dem Tag" });
+  const leer = { ...s, changelog: s.changelog.replace("## [1.10.0]", "## [Unveröffentlicht]\n\n## [1.10.0]") };
+  assert.deepEqual(readme.pruefeStand({ ...leer, tag: "v1.10.0" }), []);
+});
+
+test("README: Zusage „keine Hooks und keine Skripte“ und beide Sicherheitsabschnitte", () => {
+  const s = stand();
+  for (const p of ["hooks/hooks.json", "scripts/x.sh", "skills/belegen/x.py"]) {
+    einFund({ ...s, getrackt: [...s.getrackt, `plugins/parliamentos/${p}`] }, { regel: "Hooks oder Skripte im Plugin", ist: `plugins/parliamentos/${p}` });
+  }
+  einFund({ ...s, manifestHooks: true }, { datei: readme.MANIFEST, regel: "Hooks oder Skripte im Plugin" });
+  einFund({ ...s, readme: s.readme.replace("## Sicherheit\n", "") }, { soll: "## Sicherheit", ist: "fehlt" });
+  einFund({ ...s, readme: s.readme.replace("### Security\n", "") }, { soll: "### Security", ist: "fehlt" });
+});
+
 test("README: Tag nur auf Wunsch geprüft, Schreibweise v + Version", () => {
   for (const tag of ["v1.9.0", "1.10.0"]) einFund({ ...stand(), tag }, { soll: "v1.10.0", ist: tag });
   assert.deepEqual(readme.leseArgumente([]), {});
@@ -188,6 +215,7 @@ test("README: Exit-Codes 0, 1 und 2 im echten Aufruf", () => {
     const s = stand();
     for (const pfad of s.getrackt) schreibe(pfad, "{}");
     schreibe("README.md", s.readme);
+    schreibe(skillPfad("belegen"), `---\nname: belegen\nversion: ${s.version}\n---\n`);
     schreibe("CHANGELOG.md", s.changelog);
     schreibe(readme.PLUGIN_README, s.pluginReadme);
     schreibe(readme.MANIFEST, JSON.stringify({ version: s.version }));

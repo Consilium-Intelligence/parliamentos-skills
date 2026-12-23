@@ -29,7 +29,8 @@ Prüfschein-Links reichen uns zum Nachstellen.
 ## Versionen und Tags
 
 Ab 1.11.1 bekommt jede Version einen annotierten Tag `vX.Y.Z` auf dem Merge-Commit von `main`. Vorher prüft
-`node scripts/waechter/readme.mjs --tag vX.Y.Z`, ob der Tag zur Version des Plugins passt. Tags setzt das Team von
+`node scripts/waechter/readme.mjs --tag vX.Y.Z`, ob der Tag zur Version des Plugins passt. Der Abschnitt
+„[Unveröffentlicht]“ im CHANGELOG ist dann leer; seine Einträge stehen unter der neuen Version. Tags setzt das Team von
 ConsiliumOS.
 
 ## Verhalten
