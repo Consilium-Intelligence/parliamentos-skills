@@ -3,6 +3,13 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.12.0] – 2026-12-24
+
+### Geändert
+- Skill `belegen` 1.12.0: Beleg-Vertrag v31 mit vierunddreißig Belegarten. Neu ist `bt-direkt` für direkt gewählte
+  Bundestagsabgeordnete der Wahl 2025 nach dem amtlichen Endergebnis der Bundeswahlleiterin. Die Kennung belegt das
+  Wahlergebnis am Wahltag; heutiges Amt und heutige Fraktion stehen im Personenprofil.
+
 ## [1.11.3] – 2026-12-23
 
 ### Hinzugefügt
