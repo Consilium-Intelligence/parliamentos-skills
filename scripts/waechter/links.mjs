@@ -10,7 +10,7 @@
 //   Connector    meldet sich als ParliamentOS MCP Server
 // Platzhalter (…, /ID, <…>) werden übersprungen.
 //
-// Exit 0 sauber · 1 toter Link · 2 nicht prüfbar (Netz, Sitemap unlesbar).
+// Exit 0 sauber · 1 toter Link · 2 nicht prüfbar (keine Antwort nach drei Versuchen, Sitemap unlesbar).
 
 import { getrackteTextdateien, nichtPruefbar, zeileVon } from "./gemeinsam.mjs";
 
@@ -39,9 +39,23 @@ export function art(url) {
   return "seite";
 }
 
-async function holen(url, opt = {}) {
-  const r = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(20000), ...opt });
-  return { status: r.status, text: await r.text() };
+const VERSUCHE = 3;
+
+/** Holt eine Adresse. Kommt keine Antwort (Verbindung, Zeitlimit), folgen bis zu zwei weitere Versuche: Am 23.12.2026
+ *  kamen zwei von vier Läufen gar nicht beim Server an, während er andere Besucher normal bediente. Jede Antwort zählt
+ *  sofort, auch HTTP 404 oder 500. Bleibt es still, wirft die Funktion; daraus wird Exit 2. */
+export async function holen(url, { hole = fetch, warte = (ms) => new Promise((ok) => setTimeout(ok, ms)) } = {}) {
+  for (let versuch = 1; ; versuch++) {
+    try {
+      const r = await hole(url, { redirect: "follow", signal: AbortSignal.timeout(20000) });
+      return { status: r.status, text: await r.text() };
+    } catch (e) {
+      const grund = e.cause?.code ?? e.cause?.message ?? e.message;
+      if (versuch === VERSUCHE) throw new Error(`keine Antwort nach ${VERSUCHE} Versuchen (${grund})`, { cause: e });
+      console.log(`Versuch ${versuch} ohne Antwort (${grund}): ${url}`);
+      await warte(3000 * versuch);
+    }
+  }
 }
 
 async function pruefe(url, sitemap) {

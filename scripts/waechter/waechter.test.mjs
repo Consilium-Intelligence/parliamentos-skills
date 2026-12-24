@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as geheim from "./geheimnisse.mjs";
 import * as spuren from "./spuren.mjs";
-import { adressen, art } from "./links.mjs";
+import { adressen, art, holen } from "./links.mjs";
 import * as readme from "./readme.mjs";
 import * as namen from "./werkzeugnamen.mjs";
 
@@ -326,4 +326,21 @@ test("Werkzeugnamen: echter Stand sauber (0), Tippfehler je Datei (1), Liste feh
   } finally {
     rmSync(kopie, { recursive: true, force: true });
   }
+});
+
+test("Links: ohne Antwort bis zu drei Versuche, jede Antwort zählt sofort", async () => {
+  const weg = () => { throw new TypeError("fetch failed", { cause: { code: "UND_ERR_CONNECT_TIMEOUT" } }); };
+  const lauf = async (...folge) => {
+    const pausen = [];
+    let n = 0;
+    const hole = async () => folge[n++]();
+    const ergebnis = await holen("https://beispiel.org", { hole, warte: async (ms) => pausen.push(ms) }).catch((e) => e.message);
+    return { ergebnis, n, pausen };
+  };
+  const antwort = (status) => () => ({ status, text: async () => "x" });
+  assert.deepEqual(await lauf(weg, weg, antwort(200)), { ergebnis: { status: 200, text: "x" }, n: 3, pausen: [3000, 6000] });
+  assert.deepEqual(await lauf(antwort(404)), { ergebnis: { status: 404, text: "x" }, n: 1, pausen: [] });
+  assert.deepEqual(await lauf(antwort(500)), { ergebnis: { status: 500, text: "x" }, n: 1, pausen: [] });
+  assert.deepEqual(await lauf(weg, weg, weg),
+    { ergebnis: "keine Antwort nach 3 Versuchen (UND_ERR_CONNECT_TIMEOUT)", n: 3, pausen: [3000, 6000] });
 });
