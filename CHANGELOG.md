@@ -3,6 +3,14 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.13.0] – 2026-12-25
+
+### Geändert
+- Zwei Werkzeuge heißen neu: `verify_belege` (bisher `pruefe_belege`) und `report_befund` (bisher `melde_befund`). Der
+  Server nimmt die bisherigen Namen weiter an.
+- Skills `belegen` 1.13.0, `rede-belegen` 1.2.3 und `eu-verfahren-belegen` 1.4.3 sowie beide README nennen die neuen
+  Namen. Ein Satz je Skill deckt Verbindungen ab, die noch die bisherigen Namen führen.
+
 ## [1.12.0] – 2026-12-24
 
 ### Geändert

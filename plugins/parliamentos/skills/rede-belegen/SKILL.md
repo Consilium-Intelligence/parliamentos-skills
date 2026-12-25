@@ -1,7 +1,7 @@
 ---
 name: rede-belegen
-version: 1.2.2
-description: Schreibt Reden, Bilanzen und Dossiers zu Abgeordneten, Ministerinnen und Ministern mit Belegen aus ParliamentOS. Fragt alle Belegarten ab, schneidet die Rede am gemessenen Sprechtempo zu und prüft Belegliste und Rede mit pruefe_belege. Use when a user wants, in German or English, a speech, a record, a dossier or a compilation of what a German, Austrian or EU politician said, voted or tabled on a topic. Typical requests are „Schreib eine Rede für … zu …“, „Zieh Bilanz, was Ministerin … zu … getan hat“, „Stell ein Dossier über … zusammen“, „Write a five-minute speech on …“.
+version: 1.2.3
+description: Schreibt Reden, Bilanzen und Dossiers zu Abgeordneten, Ministerinnen und Ministern mit Belegen aus ParliamentOS. Fragt alle Belegarten ab, schneidet die Rede am gemessenen Sprechtempo zu und prüft Belegliste und Rede mit verify_belege. Use when a user wants, in German or English, a speech, a record, a dossier or a compilation of what a German, Austrian or EU politician said, voted or tabled on a topic. Typical requests are „Schreib eine Rede für … zu …“, „Zieh Bilanz, was Ministerin … zu … getan hat“, „Stell ein Dossier über … zusammen“, „Write a five-minute speech on …“.
 ---
 
 # Rede mit Belegen
@@ -40,7 +40,7 @@ Redner tragen deren Namen.
 
 ## 3. Belege prüfen
 
-Die Belegliste nach Skill `belegen` schreiben und mit `pruefe_belege` prüfen. Stichtage aus dem Inhalt einer Drucksache
+Die Belegliste nach Skill `belegen` schreiben und mit `verify_belege` prüfen. Stichtage aus dem Inhalt einer Drucksache
 mit Monat und Jahr nennen, wenn im selben Absatz die Kennung `ds` steht: Der Prüfer vergleicht jedes Tagesdatum im
 Absatz mit dem Vorlagedatum.
 
@@ -63,7 +63,7 @@ Die Rede ist der Text, den Menschen hören und weitergeben; sie bekommt einen ei
 2. **Aussagen ohne Kennung klären:** Eine Sachaussage, die keine Zeile trägt (etwa ein Fall, der nur in fremden Reden
    vorkommt, oder „es gibt keinen Entwurf“), wird umformuliert, bis eine Kennung sie trägt (zum Beispiel als Aussage
    der Rednerin mit deren `bt-rede`), oder gestrichen. Wertungen und Forderungen der Rede brauchen keine Kennung.
-3. **Prüfen:** Die Prüffassung mit `pruefe_belege` prüfen. Bei gesperrt korrigieren und erneut prüfen, bis freigegeben.
+3. **Prüfen:** Die Prüffassung mit `verify_belege` prüfen. Bei gesperrt korrigieren und erneut prüfen, bis freigegeben.
 4. **Sprechfassung ableiten:** die freigegebene Prüffassung ohne Kennungen, sonst Wort für Wort gleich. Jede weitere
    Änderung am Text verlangt einen neuen Prüflauf.
 
@@ -79,4 +79,4 @@ Die Rede ist der Text, den Menschen hören und weitergeben; sie bekommt einen ei
 Das Wort „geprüft“ steht nur an Texten mit freigegebenem Prüfschein. Fehlt der Prüfschein der Rede, steht die Rede
 unter der Überschrift „Entwurf, ungeprüft“.
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-rede-belegen@1.2.2 setzen; der Wert aus dem Skill `belegen` entfällt dann.
+Beim Aufruf von verify_belege das Feld regeln auf skill-rede-belegen@1.2.3 setzen; der Wert aus dem Skill `belegen` entfällt dann. Führt die Verbindung noch die früheren Namen pruefe_belege und melde_befund, sind dieselben Werkzeuge gemeint.

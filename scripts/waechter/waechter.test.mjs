@@ -306,10 +306,10 @@ test("Werkzeugnamen: echter Stand sauber (0), Tippfehler je Datei (1), Liste feh
     for (const datei of dateien) {
       const pfad = join(kopie, datei);
       const alt = readFileSync(pfad, "utf8");
-      writeFileSync(pfad, alt.replace("pruefe_belege", "pruefe_belegex"));
+      writeFileSync(pfad, alt.replace("verify_belege", "verify_belegex"));
       const r = lauf();
       assert.equal(r.code, 1, `${datei}: ${r.text}`);
-      assert.match(r.text, new RegExp(`FUND ${datei}:\\d+  .*pruefe_belegex`));
+      assert.match(r.text, new RegExp(`FUND ${datei}:\\d+  .*verify_belegex`));
       writeFileSync(pfad, alt);
     }
 
