@@ -1,7 +1,7 @@
 ---
 name: eu-verfahren-belegen
-version: 1.4.2
-description: Belegt den Lebenslauf eines EU-Gesetzgebungsverfahrens mit amtlichen Zeilen aus ParliamentOS, Station für Station vom Kommissionsdokument über EWSA und AdR, Ausschuss, Abstimmung und angenommenen Text bis zur Zuleitung an den Bundestag, und prüft die fertige Antwort mit pruefe_belege. Use when a user asks, in German or English, how an EU regulation or directive came about, where an EU procedure stands, who voted how on it in the European Parliament, whom the rapporteur met, when the Bundestag received an EU proposal, or wants a verifiable timeline or dossier of an EU procedure. Typical questions are „Wie ist die Verordnung … entstanden?“, „Wo steht die Richtlinie …?“, „Wer hat Einfluss auf das EU-Gesetz … genommen?“, „Erstelle ein Dossier zum Verfahren 2022/0396(COD)“.
+version: 1.4.3
+description: Belegt den Lebenslauf eines EU-Gesetzgebungsverfahrens mit amtlichen Zeilen aus ParliamentOS, Station für Station vom Kommissionsdokument über EWSA und AdR, Ausschuss, Abstimmung und angenommenen Text bis zur Zuleitung an den Bundestag, und prüft die fertige Antwort mit verify_belege. Use when a user asks, in German or English, how an EU regulation or directive came about, where an EU procedure stands, who voted how on it in the European Parliament, whom the rapporteur met, when the Bundestag received an EU proposal, or wants a verifiable timeline or dossier of an EU procedure. Typical questions are „Wie ist die Verordnung … entstanden?“, „Wo steht die Richtlinie …?“, „Wer hat Einfluss auf das EU-Gesetz … genommen?“, „Erstelle ein Dossier zum Verfahren 2022/0396(COD)“.
 ---
 
 # EU-Verfahren belegen mit ParliamentOS
@@ -62,14 +62,14 @@ liegen bei der Autorin oder dem Autor.
    Voten im Rat der EU haben keinen Bestand in ParliamentOS. Fehlt der Rechtsakt in den Stationen, führt
    `get_richtlinien_historie` über CELEX oder Titel zu ihm.
 
-7. **Schlusskontrolle, dann prüfen.** Zuerst die Schlusskontrolle unten. Danach die fertige Antwort mit `pruefe_belege`
+7. **Schlusskontrolle, dann prüfen.** Zuerst die Schlusskontrolle unten. Danach die fertige Antwort mit `verify_belege`
    prüfen, bei „gesperrt“ die genannten Stellen korrigieren und einmal erneut prüfen. Die Fußzeile des Prüfscheins
    steht unverändert als letzte Zeile unter dem Text. Geprüft wird der Text bis einschließlich „Lücken“. Die Linkliste gehört
    nicht in den Prüflauf; sie kommt danach zwischen Text und Fußzeile.
    Passt der Text nicht in einen Aufruf, wird er an den Überschriften in Abschnitte geteilt. Jeder Abschnitt zählt für
    sich: ein Prüflauf, nach „gesperrt“ ein zweiter nur für diesen Abschnitt. Jeder Abschnitt schließt mit der
    unveränderten Fußzeile seines eigenen freigegebenen Prüfscheins; eine zusammengerechnete Fußzeile gibt es nicht. Als Zahl der
-   Prüfläufe gilt die Zahl aller Aufrufe von `pruefe_belege`.
+   Prüfläufe gilt die Zahl aller Aufrufe von `verify_belege`.
 
 ## Pflichtkern und Vertiefung
 
@@ -198,7 +198,7 @@ diese in der Frage oder in einer abgerufenen Zeile steht:
 
 ## Schlusskontrolle
 
-Vor `pruefe_belege` abhaken; was offen ist, wird nachgeholt:
+Vor `verify_belege` abhaken; was offen ist, wird nachgeholt:
 
 1. Jede Nummer 1 bis 17 trägt genau einen der fünf Zustände, jeder außer „belegt“ mit Suchweg, Werkzeug oder Grund.
 2. Jeder Satz des Lebenslaufs steht mit seiner Kennung im Dossier.
@@ -248,4 +248,4 @@ Vor `pruefe_belege` abhaken; was offen ist, wird nachgeholt:
 > [[beleg:eu-kom:COM_2022_0677]] Beleg: https://consiliumos.io/beleg/eu-kom/COM_2022_0677, Original: Link aus get_beleg
 > [[beleg:eu-verfahren:2022-0396]] Beleg: https://consiliumos.io/beleg/eu-verfahren/2022-0396, Original: Link aus get_beleg
 
-Beim Aufruf von pruefe_belege das Feld regeln auf skill-eu-verfahren-belegen@1.4.2 setzen; der Wert aus dem Skill `belegen` entfällt dann.
+Beim Aufruf von verify_belege das Feld regeln auf skill-eu-verfahren-belegen@1.4.3 setzen; der Wert aus dem Skill `belegen` entfällt dann. Führt die Verbindung noch die früheren Namen pruefe_belege und melde_befund, sind dieselben Werkzeuge gemeint.

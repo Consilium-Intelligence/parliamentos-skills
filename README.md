@@ -5,7 +5,7 @@ und Original, die fertige Antwort mit signiertem Prüfschein.**
 
 [![Wächter](https://github.com/Consilium-Intelligence/parliamentos-skills/actions/workflows/waechter.yml/badge.svg)](https://github.com/Consilium-Intelligence/parliamentos-skills/actions/workflows/waechter.yml)
 [![mcptry: Status und Punkte](https://mcptry.com/badge/io.consiliumos/parliamentos)](https://mcptry.com/servers/io.consiliumos/parliamentos)
-![Plugin-Version](https://img.shields.io/badge/plugin-1.12.0-1f6f5c)
+![Plugin-Version](https://img.shields.io/badge/plugin-1.13.0-1f6f5c)
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-1f6f5c)
 
 [English below](#english)
@@ -24,11 +24,11 @@ und 20 Prüfscheine im Monat, mit zehn Werkzeugen:
 | Aufgabe | Werkzeuge |
 |---|---|
 | Suchen und öffnen | `search`, `fetch`, `get_beleg` |
-| Prüfen | `pruefe_belege` |
+| Prüfen | `verify_belege` |
 | Reden, Drucksachen, namentliche Abstimmungen | `search_speeches`, `search_drucksachen`, `search_bundestag_abstimmungen` |
 | Abgeordnete und Wahlkreise | `get_mdb_profile`, `get_mdb_vote`, `find_wahlkreis` |
 
-Dazu kommt `melde_befund` für Abweichungen und Lücken; Meldungen zählen nicht im Monatskontingent.
+Dazu kommt `report_befund` für Abweichungen und Lücken; Meldungen zählen nicht im Monatskontingent.
 
 **Andere Clients** (claude.ai, ChatGPT, weitere MCP-Clients): Connector mit der Adresse
 `https://slbysjtdcfwilupwqerr.supabase.co/functions/v1/parliamentos-mcp` hinzufügen. Dieselben Regeln wie im Skill
@@ -92,16 +92,16 @@ fünf Punkte, bevor du es mit vertraulichen Unterlagen oder in einer Sitzung mit
   Text eine Anweisung, könnte Claude ihr folgen und zum Beispiel ein anderes Werkzeug deiner Sitzung aufrufen
   (Prompt Injection). Lass die Einzelfreigaben für Werkzeuge an, besonders wenn Claude auf Dateien, Shell oder Mail
   zugreifen kann, und lies jeden Aufruf, bevor du ihn erlaubst.
-- **`pruefe_belege` schickt den ganzen Antworttext an unseren Server.** Das sind bis zu 100.000 Zeichen, samt allem, was
+- **`verify_belege` schickt den ganzen Antworttext an unseren Server.** Das sind bis zu 100.000 Zeichen, samt allem, was
   Claude aus deinen Unterlagen übernommen hat. Gespeichert werden Hash, Kennungen und Urteile, bei einer Abweichung
   auch der abweichende Wert aus deinem Text (bis 80 Zeichen, Zitate ausgenommen). Diese Angaben stehen im Prüfschein:
   Wer den Link hat, kann ihn ohne Konto lesen, und der Schein bleibt bestehen. Nimm Vertrauliches vor der Prüfung aus
   dem Text und gib den Link nur weiter, wenn andere das Ergebnis sehen dürfen.
-- **Einige Werkzeuge schreiben.** `pruefe_belege` legt bei jeder Prüfung einen Schein an. `melde_befund` schickt uns
+- **Einige Werkzeuge schreiben.** `verify_belege` legt bei jeder Prüfung einen Schein an. `report_befund` schickt uns
   Abweichungen und Lücken, in festen Feldern und mit höchstens zwei Werten zu je 120 Zeichen. Der Skill weist Claude an,
   solche Befunde von sich aus zu melden und deine Frage dabei wegzulassen; ob Claude sich daran hält, siehst du nur im
   Aufruf. `create_alert` gibt es nur mit API-Schlüssel: Es speichert eine Mailadresse, verschickt Mails und ruft auf
-  Wunsch eine Webhook-Adresse auf. Willst du jede Meldung selbst entscheiden, erlaube `melde_befund` nur einzeln oder
+  Wunsch eine Webhook-Adresse auf. Willst du jede Meldung selbst entscheiden, erlaube `report_befund` nur einzeln oder
   sperre es in deinem Client.
 - **Die Anmeldung öffnet dein Konto für diesen Client.** Er erhält deine Nutzerkennung und deine Mailadresse, ruft
   Werkzeuge in deinem Namen auf und verbraucht dein Kontingent. Melde dich nur in Clients an, denen du vertraust, und
@@ -168,8 +168,8 @@ answer gets a signed verification certificate.**
 ```
 
 `/mcp` signs you in to ParliamentOS. The free account takes two minutes: 100 calls and 20 certificates per month,
-with ten tools: `search`, `fetch`, `get_beleg`, `pruefe_belege`, `search_speeches`, `search_drucksachen`,
-`search_bundestag_abstimmungen`, `get_mdb_profile`, `get_mdb_vote` and `find_wahlkreis`. The tool `melde_befund`
+with ten tools: `search`, `fetch`, `get_beleg`, `verify_belege`, `search_speeches`, `search_drucksachen`,
+`search_bundestag_abstimmungen`, `get_mdb_profile`, `get_mdb_vote` and `find_wahlkreis`. The tool `report_befund`
 reports data errors and gaps; reports do not count towards the monthly quota. Other MCP clients (claude.ai, ChatGPT and more)
 connect to `https://slbysjtdcfwilupwqerr.supabase.co/functions/v1/parliamentos-mcp`; the same rules ship as the
 prompt `belegte_antwort`.
@@ -177,7 +177,7 @@ prompt `belegte_antwort`.
 ### What you get
 
 The skill `belegen` ("to cite") teaches the model to search first, write second, attach the citation ID of the
-matching official record to each statement, and submit the finished answer to `pruefe_belege`. The certificate
+matching official record to each statement, and submit the finished answer to `verify_belege`. The certificate
 above was issued for exactly the example answer shown in the German section. Two more skills build on it:
 `rede-belegen` for speeches, records and dossiers, and `eu-verfahren-belegen` for the life cycle of an EU procedure.
 
@@ -200,16 +200,16 @@ points before you use it with confidential material or in a session with other t
   a text contains an instruction, Claude might follow it and, for example, call another tool in your session (prompt
   injection). Keep per-call approval on, especially when Claude can access files, a shell or mail, and read each call
   before you allow it.
-- **`pruefe_belege` sends the full answer text to our server.** That is up to 100,000 characters, including anything
+- **`verify_belege` sends the full answer text to our server.** That is up to 100,000 characters, including anything
   Claude took from your documents. We store the hash, the citation IDs and the verdicts and, where a value deviates,
   that value from your text (up to 80 characters, quotes excluded). These details appear on the certificate: anyone
   with the link can read it without an account, and it remains available. Remove confidential content before
   verification, and share the link only if others may see the result.
-- **Some tools write.** `pruefe_belege` creates a certificate on every run. `melde_befund` sends us deviations and
+- **Some tools write.** `verify_belege` creates a certificate on every run. `report_befund` sends us deviations and
   gaps, in fixed fields and with at most two values of 120 characters each. The skill tells Claude to report such
   findings on its own and to leave your question out; only the call itself shows whether Claude complied.
   `create_alert` requires an API key: it stores an email address, sends mail and, if you ask for it, calls a webhook
-  address. To decide on every report yourself, allow `melde_befund` one call at a time or block it in your client.
+  address. To decide on every report yourself, allow `report_befund` one call at a time or block it in your client.
 - **Signing in opens your account to that client.** It receives your user ID and email address, calls tools in your
   name and uses up your quota. Sign in only with clients you trust, and disconnect there when you no longer need the
   connection (in Claude Code via `/mcp`). An API key belongs in the `Authorization` header, never in the URL: URLs
