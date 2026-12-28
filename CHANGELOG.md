@@ -3,6 +3,14 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 Die Version des Plugins folgt der Version des Skills `belegen`.
 
+## [1.14.0] – 2026-12-28
+
+### Geändert
+- Skill `belegen` 1.14.0: Beleg-Vertrag v34 mit fünfunddreißig Belegarten. Neu ist `bt-schritt` für jeden Schritt eines
+  Vorgangs in Bundestag und Bundesrat; geprüft werden Datum, Drucksachennummern und das Ergebnis eines Beschlusses im
+  Bundestag.
+- Der Wächter kennt die neuen Werkzeugnamen des Servers, darunter die Werkzeuge für Österreich.
+
 ## [1.13.0] – 2026-12-25
 
 ### Geändert
